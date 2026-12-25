@@ -75,12 +75,22 @@
             "admin_panel": "Painel Administrativo",
             "dashboard": "Dashboard",
             "members_area": "Área de Membros",
-            "church": "Igreja"
+            "church": "Igreja",
+            "web_platform": "Plataforma Web",
+            "church_management": "Gestão Eclesiástica",
+            "saas": "SaaS",
+            "automation": "Automação",
+            "desktop_application": "Aplicação Desktop",
+            "java_swing": "Java Swing",
+            "mvc_architecture": "Arquitetura MVC",
+            "firebase_firestore": "Firebase Firestore",
+            "academic_project": "Projeto Acadêmico"
         },
         "projects": {
             "1": {
                 "name": "Aplicativo Móvel Cristão Meu Maná - Sua Bíblia de Bolso",
                 "client": "Meu Maná | InoveTech",
+                "result": "Publicado na App Store e Play Store • 9 traduções offline e IA",
                 "description": "<p>Meu Maná é o aplicativo mobile que vai além da leitura da Bíblia para nutrir uma jornada de fé completa com disciplinas espirituais interativas e transformadoras.</p><h3>Visão Geral</h3><p>Os aplicativos cristãos limitam-se à Bíblia como única funcionalidade. O Meu Maná inova com um ecossistema que guia o cristão em crescimento espiritual por meio de oração, jejum, testemunhos e reflexões, de forma leve e interativa.</p><h3>Principais Funcionalidades</h3><p><strong>Biblioteca Bíblica Offline:</strong> Nove traduções completas em JSON para leitura, navegação, favoritos e compartilhamento como imagem offline, com alternância instantânea entre versões.</p><p><strong>Assistente Espiritual com IA:</strong> O Sabedoria usa Groq Llama 3.1 8B com streaming e cache. Treinada para orientar disciplinas espirituais, reconhece o usuário, sugere módulos e responde conforme base de conhecimento específica.</p><p><strong>Ecossistema de Disciplinas:</strong> Jejuns com temporizador, alarmes de oração em background, intercessões e testemunhos com referência. Sincronizado via Supabase com fila offline.</p><h3>Vantagens</h3><p><strong>Arquitetura Offline First:</strong> Operações enfileiradas localmente e sincronizadas ao Supabase quando online, essencial para conectividade intermitente.</p><p><strong>IA Contextualizada:</strong> O Sabedoria conhece o usuário e o app, seguindo a teologia do ministério. Streaming e chaves redundantes garantem fluidez em conexões lentas.</p><p><strong>Monetização Híbrida e Design Premium:</strong> RevenueCat gerencia assinaturas em dois níveis, Start.io exibe anúncios. Glassmorphism, gradientes, fontes customizadas e modo escuro entregam experiência premium.</p><p>O Meu Maná inspira cristãos a organizar as disciplinas espirituais e ter uma jornada guiada com propósito.</p><p class=\"proprietary-notice\"><em>O código-fonte é propriedade da InoveTech e não está disponível publicamente.</em></p>",
                 "gallery": {
                     "0": "Bíblia",
@@ -89,9 +99,22 @@
                     "3": "Menu"
                 }
             },
+            "8": {
+                "name": "Sistema de Gestão Eclesiástica Integrada ChurchCora",
+                "client": "ChurchCora",
+                "result": "Gestão integrada: escalas inteligentes, tesouraria e automações",
+                "description": "<p>ChurchCora centraliza a gestão de igrejas de médio e grande porte, conectando pessoas, ministérios, eventos, tesouraria e liderança em um único sistema integrado.</p><h3>Visão Geral</h3><p>Igrejas em crescimento costumam depender de planilhas isoladas e ferramentas desconectadas, gerando retrabalho e falta de visão clara. O ChurchCora resolve isso integrando cada área, da secretaria à tesouraria.</p><h3>Principais Funcionalidades</h3><p><strong>Central de Comando e Liderança:</strong> Aprovações por nível de responsabilidade, indicadores comparativos, livro de decisões da diretoria, checklist da diaconia e histórico de alterações.</p><p><strong>Escalas Inteligentes (SmartScale) e Eventos:</strong> Acompanhamento completo de eventos e check-in, aliado a sugestões de voluntários por carga recente, histórico, conflitos de horário e capacitações.</p><p><strong>Gestão Financeira, Secretaria e Membresia:</strong> Tesouraria com receitas, despesas, orçamento por ministério e fechamento mensal, integrada ao cadastro de pessoas, patrimônio e jornada de visitantes.</p><h3>Vantagens</h3><p><strong>Segurança e Privacidade por Perfil:</strong> Cada usuário acessa apenas o que pertence à sua função, protegendo dados sensíveis e informações financeiras com regras rigorosas e modo demo seguro.</p><p><strong>Automações e Avisos sem Complicação:</strong> Regras automáticas do tipo \"quando acontecer algo, faça isso\" geram tarefas e lembretes no aplicativo e por e-mail sem depender de conhecimento técnico.</p><p><strong>Ecossistema Conectado de Ponta a Ponta:</strong> Do acolhimento na recepção à emissão de relatórios em PDF e planilhas conferíveis, elimina gargalos e entrega clareza estratégica para pastores e líderes.</p><p>ChurchCora é o núcleo digital que transforma a administração da igreja em uma operação organizada, transparente e preparada para crescer.</p><p class=\"proprietary-notice\"><em>O código-fonte é propriedade da InoveTech e não está disponível publicamente.</em></p>",
+                "gallery": {
+                    "0": "Landing Page",
+                    "1": "Central de Comando",
+                    "2": "Escalas Inteligentes",
+                    "3": "Tesouraria e Relatórios"
+                }
+            },
             "2": {
                 "name": "Plataforma Vector Learn para aprendizado de Vetores",
                 "client": "Unijorge (projeto acadêmico)",
+                "result": "20+ estudantes ativos • Open-source com simuladores 2D/3D",
                 "description": "<p>Vector Learn é uma plataforma educacional interativa open-source que ensina matemática vetorial com simulações 3D, gamificação e conteúdo gratuito para estudantes de exatas.</p><h3>Visão Geral</h3><p>O ensino de vetores foi dominado por fórmulas abstratas, deixando estudantes de engenharias, computação, física e matemática sem intuição geométrica. Vector Learn preenche essa lacuna transformando abstrações em experiências interativas e tangíveis.</p><h3>Principais Funcionalidades</h3><p><strong>Simuladores 2D e 3D:</strong> canvas 2D com sliders em tempo real e cena Three.js com orbit controls permitem manipular vetores e visualizar operações instantaneamente, desenvolvendo intuição geométrica concreta.</p><p><strong>Sistema de Gamificação:</strong> motor de progressão com XP, níveis, streaks, badges e certificados PDF com QR code. Progresso persiste no navegador sem cadastro.</p><p><strong>Questionário ENEM:</strong> mais de 60 questões reais de vestibulares com modo prova cronometrado, gráficos radar de desempenho e relatórios PDF exportáveis.</p><h3>Vantagens</h3><p><strong>Facilidade de Aprendizado:</strong> a abordagem visual e interativa reduz o atrito entre teoria e compreensão, permitindo que alunos assimilem conceitos complexos em minutos. <strong>Mais de 20 estudantes</strong> já foram beneficiados e usam a plataforma diariamente no estudo de vetores.</p><p><strong>Experiência Mobile Premium:</strong> layout responsivo com gestos de swipe, bottom sheets com vaul, feedback háptico e modo zen para estudo sem distrações, tudo otimizado para celulares, onde a maioria dos estudantes acessa.</p><p><strong>Curso Gratuito:</strong> do vetor no plano às integrais de linha, com aplicações em machine learning, computação gráfica e física, 100% gratuito.</p><p>Vector Learn muda a forma como você enxerga vetores: de fórmulas no papel para ferramentas que você pode ver, manipular e aplicar. A plataforma está em constantes melhorias com contribuições inovadoras da comunidade.</p>",
                 "gallery": {
                     "0": "Tela Principal",
@@ -103,6 +126,7 @@
             "3": {
                 "name": "Aplicativo Móvel de Turismo Enjoy Brasil",
                 "client": "Enjoy Brasil | InoveTech",
+                "result": "Publicado na App Store e Google Play • IA e 3 idiomas",
                 "description": "<p>Enjoy Brasil transforma como turistas descobrem, planejam e vivem experiências pelo Brasil com inteligência artificial.</p><h3>Visão Geral</h3><p>Planejar uma viagem pelo Brasil exige dezenas de fontes: guias desatualizados, reviews soltos e buscadores genéricos. Enjoy Brasil elimina esse ruído com um ecossistema que planeja roteiros, recomenda lugares e conecta viajantes de forma inteligente.</p><h3>Principais Funcionalidades</h3><p><strong>Assistente IA Zé Turi:</strong> Chatbot que cria roteiros personalizados por destino, dias e orçamento. Um planejador de viagens completo no app.</p><p><strong>Feed Conexão Viajante:</strong> Feed social com abas curadas que agrega postagens multimídia, roteiros e avaliações. Curtidas, comentários e compartilhamentos criam uma comunidade ativa em torno do turismo.</p><p><strong>Gamificação:</strong> 15 níveis com badges de raridade, missões e placar de liderança. Cada interação rende pontos e conquistas, transformando exploração em experiência envolvente.</p><h3>Vantagens</h3><p><strong>Experiência Nativa:</strong> Animações na thread nativa com Reanimated e renderização com Skia. Cada transição responde com fluidez de app nativo.</p><p><strong>Notificações Contextuais:</strong> Motor próprio para boas-vindas, lembretes, interações sociais e verificação de perfil. Cada notificação chega no momento certo.</p><p><strong>Multilíngue Nativo:</strong> Português, inglês e espanhol com detecção automática e fallback para PT-BR. Cada tela é traduzida sem configuração manual.</p><p>Seu próximo guia de viagem não é um app de mapa. É o Enjoy Brasil.</p><p class=\"proprietary-notice\"><em>O código-fonte é propriedade da InoveTech e não está disponível publicamente.</em></p>",
                 "gallery": {
                     "0": "Página inicial",
@@ -114,6 +138,7 @@
             "4": {
                 "name": "Site Institucional InoveTech",
                 "client": "InoveTech",
+                "result": "Vitrine institucional focada em conversão e SEO",
                 "description": "<p>Site institucional da software house InoveTech, que transforma visitantes em leads e apresenta seu portfólio com excelência.</p><h3>Visão Geral</h3><p>Fundada recentemente, a InoveTech não tinha presença digital à altura do seu potencial. Sem um site profissional, perdia credibilidade e oportunidades. Precisava de uma vitrine que comunicasse a proposta, exibisse cases e gerasse leads.</p><h3>Principais Funcionalidades</h3><p><strong>Portfólio Interativo com Casos Reais:</strong> Três projetos (Enjoy Brasil, Meu Maná, AME) são apresentados com mockups, pilha tecnológica e página dedicada com galeria de telas, provando a competência da empresa.</p><p><strong>Formulário de Contato com Captura Estruturada:</strong> Formulário completo com nome, empresa, tipo de projeto e prazo, enviado via EmailJS com ID único de lead rastreável no funil de vendas.</p><p><strong>Metodologia R.E.D.E. com Demonstração Visual:</strong> Quatro etapas apresentadas com slider interativo antes/depois que transforma um conceito abstrato em evidência concreta para o visitante.</p><h3>Vantagens</h3><p><strong>Experiência que Vende:</strong> Animações com Framer Motion e GSAP, roteamento SPA com View Transitions e suporte a três idiomas criam navegação fluida.</p><p><strong>Portfólio com Resultados Reais:</strong> Os três cases possuem aplicações publicadas na Google Play e App Store, com links funcionais e pilha tecnológica detalhada que comprovam a entrega de ponta a ponta.</p><p><strong>SEO e Alcance Orgânico:</strong> Marcação semântica especializada ajuda mecanismos de busca a entenderem e destacarem o site nos resultados, enquanto o carregamento inteligente entrega velocidade em qualquer dispositivo. O resultado é um site encontrado por clientes no Brasil e no mundo.</p><p>Cada seção, animação e componente foi pensado para converter visitantes em leads. Esse site não apenas representa a InoveTech, ele vende.</p><p class=\"proprietary-notice\"><em>O código-fonte é propriedade da InoveTech e não está disponível publicamente.</em></p>",
                 "gallery": {
                     "0": "Versão desktop da landing page",
@@ -123,12 +148,14 @@
             "5": {
                 "name": "Cardápio Dolce Amore Confeitaria",
                 "client": "Dolce Amore",
+                "result": "Cardápio estruturado com impacto imediato nas vendas",
                 "description": "<p>Esse projeto é um cardápio descritivo que traduz a arte da confeiteira Thais Nascimento em informações objetivas e afetivas, guiando clientes na escolha do doce perfeito para suas celebrações.</p><h3>Visão Geral</h3><p>A Dolce Amore tinha um cardápio pouco profissional que não convertia o interesse dos clientes em pedidos reais. Atuei junto com a marca para estruturar um novo cardápio totalmente reformulado, com preços claros, categorias organizadas e condições de compra que geram confiança e aceleram a decisão.</p><h3>Principais Funcionalidades</h3><p><strong>Orçamento Personalizado para Bolos Autorais:</strong> O cliente descreve sua visão do bolo pelos canais de atendimento, garantindo que o trabalho manual seja precificado com precisão.</p><p><strong>Catálogo de Preços por Tamanho e Rendimento:</strong> Diâmetros de 12cm a 22cm com rendimento exato em fatias e preços fixos para cálculo instantâneo de custo-benefício.</p><p><strong>Guia de Sabores e Decorações:</strong> Massas, recheios e itens decorativos organizados com acréscimos claros e preços a partir para montagem do bolo ideal dentro do orçamento.</p><h3>Vantagens</h3><p><strong>Transparência e Exatidão:</strong> Rendimento por fatia, prazos claros e condições de entrada eliminam surpresas, reduzindo cancelamentos e retrabalho.</p><p><strong>Arquitetura Centrada no Usuário:</strong> A confeiteira é apresentada antes dos produtos, humanizando a marca, enquanto uma checklist guia o cliente da dúvida à ação.</p><p><strong>Conversão por Design Sensorial:</strong> Texturas e afetos com nomes como \"Moranguinho\" transformam o cardápio em um vendedor silencioso que eleva a taxa de fechamento.</p><p>A Dolce Amore agora tem um cardápio que não apenas exibe produtos, ele converte olhares em compradores e dúvidas em pedidos.</p>",
                 "gallery": {}
             },
             "6": {
                 "name": "Sistema Administrativo do GoRango",
                 "client": "InoveTech",
+                "result": "Painel administrativo completo e MVP entregue em tempo recorde",
                 "description": "<p>GoRango Admin é o MVP de um painel administrativo do GoRango, sistema de delivery multi-categoria que unifica parceiros, entregadores, pedidos e finanças no Brasil.</p><h3>Visão Geral</h3><p>Comerciantes brasileiros carecem de uma plataforma integrada para gerir entregas. Este MVP entrega o núcleo do GoRango para restaurantes, mercados e farmácias controlarem pedidos, acompanharem entregadores e visualizarem métricas, validando a proposta.</p><h3>Principais Funcionalidades</h3><p><strong>Gestão de Pedidos e Operação:</strong> Unifica o ciclo de vida com filtros, busca e exportação. Entregadores usam gamificação em níveis Bronze a Diamante, provando engajamento.</p><p><strong>Monitoramento e Analytics:</strong> Mapa com Leaflet exibe parceiros e entregadores. Gráficos de receita e volume se somam a métricas de conversão, retenção e NPS.</p><p><strong>Gestão Financeira e Marketing:</strong> Visibilidade sobre GMV, take rate e comissões com relatórios em PDF e CSV. Campanhas com ROI, cupons e o programa GoClub testam monetização e fidelização.</p><h3>Vantagens</h3><p><strong>Validação Rápida:</strong> As tecnologias modernas utilizadas entregam experiência profissional com tema customizável e desenvolvimento assistido por inteligência artificial que agilizou prototipagem e reduziu o tempo entre iterações, acelerando a validação com usuários.</p><p><strong>Arquitetura Preparada para Escala:</strong> O sistema carrega conteúdo sob demanda com rapidez. A comunicação com o servidor está pronta para uso real, trocando dados de teste por dados reais sem recomeçar.</p><p><strong>Conformidade Regulatória Embutida:</strong> LGPD no frontend com banner de cookies e páginas de privacidade eliminam risco regulatório desde a primeira entrega.</p><p>Num mercado onde cada minuto de atraso custa clientes, o GoRango Admin prova que é possível entregar valor real com um MVP sólido antes de escalar.</p><p class=\"proprietary-notice\"><em>O código-fonte é propriedade da InoveTech e não está disponível publicamente.</em></p>",
                 "gallery": {
                     "0": "Visão Geral",
@@ -141,6 +168,7 @@
             "7": {
                 "name": "Landing Page e Área de Membros da CRE 2026",
                 "client": "Igreja Verbo da Vida Cabula",
+                "result": "300+ participantes ativos na plataforma desde o primeiro dia",
                 "description": "<p>Conferencia Rios do Espirito e o ecossistema digital de evento cristão que une landing page a portal exclusivo para participantes.</p><h3>Visão Geral</h3><p>Eventos religiosos perdem contato com o público depois de vender ingressos. Eu, como um voluntário do departamento de Mídia e Comunicação da Igreja Verbo da Vida Cabula, ajudei a evitar esse problema construindo dois produtos: uma landing page de vendas e um site restrito aos participantes.</p><h3>Principais Funcionalidades</h3><p><strong>Landing Page com Venda:</strong> Site com vídeo, contagem regressiva, carrossel 3D dos ministros, programação, mapa, FAQ e ingressos integrados ao Tiketo. Preparado para aparecer no Google e converter visitantes.</p><p><strong>Site Restrito para Participantes:</strong> Portal onde quem está na conferência acessa as fotos oficiais, as transmissões completas, as playlists e o grupo no WhatsApp durante todo o evento, desde o primeiro dia.</p><p><strong>Feedback e Testemunhos:</strong> Os participantes avaliam o que acharam de bom e o que pode melhorar na conferência, além de enviar depoimentos sobre a experiência durante a conferência.</p><h3>Vantagens</h3><p><strong>Jornada do Pré ao Pós:</strong> O ecossistema entrega uma experiência contínua: compra pela landing page e acesso ao portal restrito a partir do primeiro dia da conferência.</p><p><strong>Produto Completo e Profissional:</strong> Dois sites com identidade visual única, logo, paleta e tipografia exclusivos. A landing page vende o sonho do evento, e o portal entrega o conteúdo que só quem participou merece ter.</p><p><strong>Facilidade de Acesso:</strong> <strong>Mais de 300 pessoas</strong> usaram a aplicação da landing page ao site exclusivo. Não precisa instalar nada, não precisa criar conta, é só acessar o link e pronto. Tudo funciona direto do navegador, no celular ou no computador.</p><p>A Conferência Rios do Espírito nasce digital para viver além dos dias do evento.</p>",
                 "gallery": {
                     "0": "Seção Herói - Landing Page",
@@ -152,16 +180,28 @@
                     "landing_page": "Landing Page",
                     "restricted_site": "Site Restrito"
                 }
+            },
+            "9": {
+                "name": "Simulação de Urna Eletrônica",
+                "client": "Unijorge (projeto acadêmico)",
+                "result": "Arquitetura MVC com persistência dupla (Local TSV + Firebase Firestore) e apuração animada",
+                "description": "<p>Simulação de Urna Eletrônica é uma aplicação desktop que reproduz o fluxo completo de uma eleição brasileira, unindo organização de código, salvamento duplo e apuração animada.</p><h3>Visão Geral</h3><p>Simuladores acadêmicos costumam misturar tela, regras eleitorais e salvamento de dados em um único bloco difícil de manter. Este projeto resolve isso separando cada responsabilidade em camadas (MVC), permitindo alternar entre arquivo local e nuvem com Firebase sem mudar a interface.</p><h3>Principais Funcionalidades</h3><p><strong>Fluxo Completo de Votação:</strong> Simula abertura e encerramento pelo mesário (código 99999 + CONFIRMA), votação de 5 dígitos para Vereador e 2 para Prefeito, teclas CORRIGE e BRANCO, além de aviso automático de voto nulo.</p><p><strong>Salvamento Duplo (Local e Nuvem):</strong> Registra os votos localmente em arquivo TSV (data/votes.tsv) para funcionar sem internet e, quando conectado ao Firebase Firestore, sincroniza candidatos e votos em tempo real na nuvem.</p><p><strong>Tela Animada de Apuração:</strong> Ao encerrar, exibe os quatro candidatos a prefeito mais votados com barras, percentuais e contadores animados, aplicando o critério de 50,1% para definir ELEITO ou 2º TURNO, com indicador de urnas e áudio final.</p><h3>Vantagens</h3><p><strong>Organização Limpa e Flexível:</strong> A separação entre interface, regras e banco de dados permite evoluir o visual ou trocar onde os votos são salvos de forma independente, aplicando boas práticas de Programação Orientada a Objetos.</p><p><strong>Execução Local Imediata:</strong> Mesmo sem configurar a nuvem, o sistema pode ser compilado e testado localmente via PowerShell, facilitando demonstrações e avaliações em qualquer computador Windows.</p><p><strong>Fidelidade Visual e Sonora:</strong> Reproduz a experiência da urna real com foto, número, nome e partido dos candidatos, além de apuração clara com fontes dedicadas e sons característicos.</p><p>Desenvolvido para a disciplina de Programação Orientada a Objetos na Unijorge, o projeto une engenharia de software, banco em nuvem e interface desktop em uma entrega elogiada pela turma e pelo professor.</p>",
+                "gallery": {
+                    "0": "Votação para Vereador",
+                    "1": "Votação para Prefeito",
+                    "2": "Tela Animada de Apuração"
+                }
             }
         }
     },
     "portfolio_page": {
         "title": "Portfólio",
         "subtitle": "Meu portfólio reflete meu trabalho como <strong>Desenvolvedor Fullstack & Designer</strong> com soluções digitais completas onde design, código e propósito se encontram.",
-        "search_placeholder": "Buscar projetos por nome ou cliente...",
+        "search_placeholder": "Buscar por nome, cliente, tag ou palavra-chave...",
         "filter_all": "Todos",
         "filter_mobile": "Mobile",
         "filter_web": "Web",
+        "filter_desktop": "Desktop",
         "filter_ux_ui": "UX/UI",
         "no_results": "Nenhum projeto encontrado com os filtros atuais.",
         "filter_toggle": "Alternar filtros",
@@ -247,7 +287,21 @@
         "title": "Vamos fazer a mágica acontecer!",
         "subtitle": "Desde o conceito inicial até o produto final, busco a excelência em cada projeto. Vamos criar algo incrível juntos. Entre em contato e vamos dar início ao seu projeto agora mesmo!",
         "cta": "Entre em contato",
-        "whatsapp_message": "Olá! Vim através do seu portfólio e gostaria de saber mais sobre seus serviços."
+        "whatsapp_message": "Olá! Vim através do seu portfólio e gostaria de saber mais sobre seus serviços.",
+        "reference_label": "Referência selecionada:",
+        "reference_clear": "Remover referência",
+        "whatsapp_similar_message": "Olá! Vim através do seu portfólio e gostaria de conversar sobre um projeto parecido com \"{project}\".",
+        "email_similar_subject": "Projeto parecido com {project}",
+        "email_similar_body": "Olá Carlos,\n\nVi o projeto \"{project}\" no seu portfólio e gostaria de conversar sobre uma solução parecida para o meu negócio."
+    },
+    "project_detail": {
+        "similar_cta_title": "Gostou desse resultado?",
+        "similar_cta_subtitle": "Podemos construir uma solução sob medida inspirada neste projeto.",
+        "similar_cta_button": "Quero um projeto parecido",
+        "related_title": "Projetos relacionados",
+        "related_subtitle": "Outros trabalhos com tecnologias ou desafios em comum",
+        "previous_project": "Projeto anterior",
+        "next_project": "Próximo projeto"
     },
     "lang": {
         "en": "Inglês",
@@ -323,8 +377,18 @@
             {
                 "role": "Coordenador, AME",
                 "body": "Plataforma para mais de 300 pessoas funcionando perfeitamente desde o primeiro dia. Qualidade e compromisso que fazem a diferença."
+            },
+            {
+                "role": "Liderança, ChurchCora",
+                "body": "Sistema completo que unificou escalas, tesouraria e secretaria da igreja em um só lugar, trazendo clareza e agilidade para toda a liderança."
+            },
+            {
+                "name": "Professor de POO",
+                "role": "Unijorge • Programação Orientada a Objetos",
+                "body": "A arquitetura em camadas ficou muito bem estruturada. A separação entre interface, regras eleitorais e persistência em TSV e Firebase mostrou domínio real de POO e superou o esperado para a disciplina."
             }
-        ]
+        ],
+        "view_case": "Ver case"
     },
     "chatbot": {
         "title": "Assistente IA",
@@ -356,7 +420,7 @@
         "description": "Conheça o portfólio de Carlos Neto, Desenvolvedor Fullstack e Designer UI/UX. Especialista em criar soluções digitais de ponta a ponta, unindo design criativo e desenvolvimento robusto para entregar sites e aplicativos que transformam ideias em impacto real.",
         "title_home": "Carlos Neto | Desenvolvedor Fullstack Mobile & Web: Portfólio",
         "title_portfolio": "Portfólio | Carlos Neto: Desenvolvedor Fullstack & Designer",
-        "description_home": "Conheça o portfólio de Carlos Neto, Desenvolvedor Fullstack e Designer UI/UX. Especialista em criar soluções digitais de ponta a ponta, unindo design criativo e desenvolvimento robusto para entregar sites e aplicativos que transformam ideias em impacto real.",
+        "description_home": "Portfólio de Carlos Neto, dev fullstack e designer UI/UX: apps mobile, sites e landing pages do conceito ao deploy. Veja os projetos e fale comigo sobre o seu.",
         "description_portfolio": "Veja os projetos de Carlos Neto: aplicativos mobile, plataformas web, landing pages e sistemas completos. Desenvolvedor Fullstack especializado em React Native, Vue.js, Nuxt e Supabase.",
         "keywords": "carlos neto, desenvolvedor fullstack, designer ui ux, portfolio dev, desenvolvimento web, criar sites, design de aplicativos, web designer salvador, freelancer, programação frontend, programação backend, desenvolvedor vuejs, desenvolvedor nuxt, desenvolvedor react, mobile developer, freelancer, desenvolvimento de sistemas, sites responsivos, prototipagem figma, consultoria digital, desenvolvedor javascript, desenvolvedor typescript, api rest, banco de dados supabase, react native developer, criativo digital, desenvolvimento ágil, landing pages profissionais"
     },

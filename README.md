@@ -118,6 +118,17 @@ Abra:
 http://localhost:2026
 ```
 
+### ⚠️ Nota sobre cache (`.nuxt`)
+
+Sempre que fizer alterações no projeto (como adicionar ou editar projetos em `localData/`, traduções em `locales/` ou componentes), remova a pasta de cache `.nuxt` e reinicie o servidor de desenvolvimento para que as mudanças sejam aplicadas:
+
+```bash
+rm -rf .nuxt
+npm run dev
+```
+
+*(No Windows PowerShell: `Remove-Item -Recurse -Force .nuxt; npm run dev`)*
+
 ## 🚀 Primeiros Passos
 
 ### 1. Conheça a narrativa

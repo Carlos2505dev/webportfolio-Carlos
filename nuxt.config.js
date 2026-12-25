@@ -46,7 +46,7 @@ export default defineNuxtConfig({
         loadScript: true, // Whether or not to load the GTM Script (Helpful if you are including GTM manually, but need the dataLayer functionality in your components) (optional)
         enableRouterSync: true, // Pass the router instance of your app to automatically sync with router (optional)
         trackOnNextTick: false, // Whether or not call trackView in Vue.nextTick
-        devtools: true // (optional)
+        devtools: false // disabled in production to avoid debug noise
     },
 
     //main scss
@@ -150,6 +150,15 @@ export default defineNuxtConfig({
             {
                 prefix: 'carlos-icon',
                 dir: './assets/carlos-icons'
+            }
+        ]
+    },
+
+    nitro: {
+        serverAssets: [
+            {
+                baseName: 'knowledge',
+                dir: '../assets/knowledge'
             }
         ]
     },

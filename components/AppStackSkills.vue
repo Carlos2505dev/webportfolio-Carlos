@@ -3,9 +3,22 @@
         <li v-for="stack in stackList"
             :key="stack.name"
             class="skills__stacks__item"
+            :class="[getIconClass(stack.name), { 'is-clickable': clickable }]"
         >
-            <strong>{{ stack.name }}</strong>
-            <AppIcon :IconName="stack.logo" />
+            <button
+                v-if="clickable"
+                type="button"
+                class="skills__stacks__trigger"
+                :aria-label="stack.name"
+                @click="emits('select:stack', stack)"
+            >
+                <strong>{{ stack.name }}</strong>
+                <AppIcon :IconName="stack.logo" />
+            </button>
+            <template v-else>
+                <strong>{{ stack.name }}</strong>
+                <AppIcon :IconName="stack.logo" />
+            </template>
         </li>
         <li v-if="maxItems && stacks.length > maxItems" class="skills__stacks__button">
             <AppButton :aria-label="stackList.length > maxItems ? $t('common.aria.less') : $t('common.aria.more')"
@@ -27,9 +40,22 @@
         <li v-for="stack in stackList"
             :key="stack.name"
             class="skills__stacks__item"
+            :class="[getIconClass(stack.name), { 'is-clickable': clickable }]"
         >
-            <strong>{{ stack.name }}</strong>
-            <AppIcon :IconName="stack.logo" />
+            <button
+                v-if="clickable"
+                type="button"
+                class="skills__stacks__trigger"
+                :aria-label="stack.name"
+                @click="emits('select:stack', stack)"
+            >
+                <strong>{{ stack.name }}</strong>
+                <AppIcon :IconName="stack.logo" />
+            </button>
+            <template v-else>
+                <strong>{{ stack.name }}</strong>
+                <AppIcon :IconName="stack.logo" />
+            </template>
         </li>
         <li v-if="maxItems && stacks.length > maxItems" class="skills__stacks__button">
             <AppButton 
@@ -54,7 +80,8 @@
 import { ref, onMounted, watch } from '#imports'
 const props = defineProps({
     stacks: {
-        type: Object
+        type: Array,
+        default: () => []
     },
     maxItems: {
         type: Number,
@@ -62,8 +89,14 @@ const props = defineProps({
     },
     small: {
         type: Boolean
+    },
+    clickable: {
+        type: Boolean,
+        default: false
     }
 })
+
+const emits = defineEmits(['select:stack'])
 
 let stackList = ref(props.stacks)
 
@@ -90,6 +123,12 @@ function showAll(){
     }
 }
 
+function getIconClass(name) {
+    if (name === 'Node.js') return 'icon-nodejs'
+    if (name === 'Playwright') return 'icon-playwright'
+    return ''
+}
+
 </script>
 
 <style lang="scss" scoped>
@@ -109,7 +148,20 @@ function showAll(){
                 font-size: $size_20px;
                 margin-left: -12px;
                 box-shadow: none;
-                border-color: var(--text_color_transparent)
+                border-color: var(--text_color_transparent);
+                // Node.js - green color in both light and dark mode
+                &.icon-nodejs {
+                    color: #84CC16 !important; // lime-500
+                    i {
+                        svg {
+                            fill: #84CC16 !important;
+                        }
+                    }
+                }
+                // Playwright - larger size
+                &.icon-playwright {
+                    font-size: $size_24px;
+                }
             }
         }
         &__item{
@@ -124,6 +176,22 @@ function showAll(){
             border: 1px solid var(--text_color_transparent);
             color: var(--text_color);
             box-shadow: 0 4px 20px 0 var(--text_color_transparent), inset 8px -12px 32px 0 var(--bg_color);
+            &.is-clickable {
+                cursor: pointer;
+
+                &:hover {
+                    border-color: var(--primary);
+                }
+            }
+            .skills__stacks__trigger {
+                all: unset;
+                display: grid;
+                place-items: center;
+                width: 100%;
+                height: 100%;
+                cursor: pointer;
+                position: relative;
+            }
             &.no-bg{
                 background-color: transparent;
                 box-shadow: none;
@@ -155,6 +223,19 @@ function showAll(){
                     top: -28px;
                     opacity: 1;
                 }
+            }
+            // Node.js - green color in both light and dark mode
+            &.icon-nodejs {
+                color: #84CC16 !important; // lime-500
+                i {
+                    svg {
+                        fill: #84CC16 !important;
+                    }
+                }
+            }
+            // Playwright - larger size
+            &.icon-playwright {
+                font-size: $size_48px;
             }
         }
         &__button{

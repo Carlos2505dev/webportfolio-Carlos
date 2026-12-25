@@ -53,7 +53,7 @@ const latestWorks = portfolio
 <style scoped lang="scss">
 .swarm-toggle {
     position: fixed;
-    right: 24px;
+    left: 24px;
     bottom: 24px;
     z-index: 998;
     display: flex;
@@ -70,7 +70,7 @@ const latestWorks = portfolio
     font-weight: 500;
     line-height: 1;
     white-space: nowrap;
-    box-shadow: 0 8px 24px var(--shadow);
+    box-shadow: 0 8px 24px rgba(138, 237, 19, 0.3);
     transition: $transition_default;
 
     &:hover,
@@ -86,10 +86,7 @@ const latestWorks = portfolio
     }
 
     @media (max-width: $br_mobile) {
-        right: 16px;
-        bottom: 16px;
-        padding: 10px 12px;
-        font-size: $size_12px;
+        display: none;
     }
 }
 </style>

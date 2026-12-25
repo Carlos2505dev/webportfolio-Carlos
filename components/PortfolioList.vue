@@ -31,6 +31,31 @@
                     </button>
                 </div>
 
+                <div
+                    class="portfolio__section__container__filters__categories"
+                    role="group"
+                    :aria-label="$t('portfolio_page.filter_category_label')"
+                >
+                    <button
+                        type="button"
+                        class="category-btn"
+                        :class="{ active: selectedCategories.length === 0 }"
+                        @click="selectedCategories = []"
+                    >
+                        {{ $t('portfolio_page.filter_all') }}
+                    </button>
+                    <button
+                        v-for="cat in categoryOptions"
+                        :key="cat.key"
+                        type="button"
+                        class="category-btn"
+                        :class="{ active: selectedCategories.includes(cat.key) }"
+                        @click="toggleCategory(cat.key)"
+                    >
+                        {{ cat.label }}
+                    </button>
+                </div>
+
                 <div v-if="hasActiveFilters" class="portfolio__section__container__filters__chips">
                     <button
                         v-for="cat in selectedCategories"
@@ -48,9 +73,6 @@
                         @click="toggleTech(tech)"
                     >
                         {{ tech }}
-                        <AppIcon IconName="ph:x-bold" />
-                    </button>
-                    <button class="chip-clear" @click="clearFilters">
                         <AppIcon IconName="ph:x-bold" />
                     </button>
                     <span class="chip-count">{{ filteredProjects.length }} {{ filteredProjects.length === 1 ? $t('common.project_singular') : $t('common.project_plural') }}</span>
@@ -162,6 +184,10 @@
                             <h4 class="portfolio__section__container__projects__item__contain__body__subtitle">
                                 {{ $t(project.client) }}
                             </h4>
+                            <p v-if="project.result" class="portfolio__section__container__projects__item__contain__body__result">
+                                <AppIcon IconName="ph:trend-up-bold" />
+                                <span>{{ $t(project.result) }}</span>
+                            </p>
                         </div>
                         <footer class="portfolio__section__container__projects__item__contain__footer project-titles">
                             <ul class="portfolio__section__container__projects__item__contain__footer__tags">
@@ -180,6 +206,7 @@
             <HomePortfolioProjectModal :projectDetails="openedDetails"
                                        :openedModal="showModal"
                                        @close:modal="closeModal"
+                                       @contact:similar="handleContactSimilar"
             />
 
         </div>
@@ -187,12 +214,15 @@
 </template>
 
 <script setup>
-import { ref, toRefs, computed, watch, useI18n, onMounted, onBeforeUnmount } from '#imports'
+import { ref, toRefs, computed, watch, useI18n, onMounted, onBeforeUnmount, nextTick } from '#imports'
 import { useRouter, useRoute } from 'vue-router'
+import { useContactReference } from '@/composables/useContactReference'
+import { normalizePortfolioTech } from '@/composables/projectNavigation'
 
 const router = useRouter()
 const route = useRoute()
-const { t } = useI18n()
+const { t, te } = useI18n()
+const { setContactReference } = useContactReference()
 
 const props = defineProps({
     projects: {
@@ -226,7 +256,10 @@ onBeforeUnmount(() => {
 
 const tagCategoryMap = {
     mobile_application: 'mobile',
+    desktop_application: 'desktop',
     web_application: 'web',
+    web_platform: 'web',
+    saas: 'web',
     web_design: 'web',
     landing_page: 'web',
     institutional_website: 'web',
@@ -248,7 +281,7 @@ function getCategoryFromTags(tags) {
 }
 
 const categoryOptions = computed(() => {
-    const keys = ['mobile', 'web', 'ux_ui']
+    const keys = ['mobile', 'web', 'desktop', 'ux_ui']
     return keys.map(k => ({
         key: k,
         label: t(`portfolio_page.filter_${k}`)
@@ -277,34 +310,11 @@ function toggleTech(tech) {
     }
 }
 
-function normalizeTech(name) {
-    const lower = name.toLowerCase()
-    if (lower.includes('react')) return 'React'
-    if (lower.includes('vue') && lower.includes('nuxt')) return 'Nuxt'
-    if (lower.includes('vue')) return 'Vue'
-    if (lower.includes('next')) return 'Next'
-    if (lower.includes('flutter')) return 'Flutter'
-    if (lower.includes('tailwind')) return 'Tailwind'
-    if (lower.includes('vite')) return 'Vite'
-    if (lower.includes('supabase')) return 'Supabase'
-    if (lower.includes('html')) return 'HTML/CSS'
-    if (lower.includes('css')) return 'HTML/CSS'
-    if (lower.includes('javascript')) return 'JavaScript'
-    if (lower.includes('typescript')) return 'TypeScript'
-    if (lower.includes('sql') || lower.includes('postgres')) return 'PostgreSQL'
-    if (lower.includes('expo')) return 'Expo'
-    if (lower.includes('vercel')) return 'Vercel'
-    if (lower.includes('canva')) return 'Canva'
-    if (lower.includes('chatgpt') || lower.includes('codex')) return 'ChatGPT'
-    if (lower.includes('lovable')) return 'Lovable'
-    return name
-}
-
 const uniqueTechnologies = computed(() => {
     const techs = new Set()
     for (const p of projects.value) {
         for (const s of p.stacks) {
-            const n = normalizeTech(s.name)
+            const n = normalizePortfolioTech(s.name)
             techs.add(n)
         }
     }
@@ -313,10 +323,23 @@ const uniqueTechnologies = computed(() => {
 
 function projectMatchesSearch(project) {
     if (!searchQuery.value) return true
-    const q = searchQuery.value.toLowerCase()
+    const q = searchQuery.value.trim().toLowerCase()
+    if (!q) return true
+
     const name = t(project.name).toLowerCase()
     const client = t(project.client).toLowerCase()
-    return name.includes(q) || client.includes(q)
+    if (name.includes(q) || client.includes(q)) return true
+
+    if (project.result && t(project.result).toLowerCase().includes(q)) return true
+
+    const tagsMatch = (project.tags || []).some((tag) => t(tag).toLowerCase().includes(q))
+    if (tagsMatch) return true
+
+    const stacksMatch = (project.stacks || []).some((stack) => (stack.name || '').toLowerCase().includes(q))
+    if (stacksMatch) return true
+
+    const plainDescription = t(project.description).replace(/<[^>]*>/g, ' ').toLowerCase()
+    return plainDescription.includes(q)
 }
 
 function projectMatchesCategories(project) {
@@ -327,8 +350,82 @@ function projectMatchesCategories(project) {
 
 function projectMatchesTechs(project) {
     if (selectedTechs.value.length === 0) return true
-    return project.stacks.some(s => selectedTechs.value.includes(normalizeTech(s.name)))
+    return project.stacks.some(s => selectedTechs.value.includes(normalizePortfolioTech(s.name)))
 }
+
+const VALID_CATEGORIES = new Set(['mobile', 'web', 'desktop', 'ux_ui'])
+const isSyncingFromRoute = ref(false)
+
+function applyFiltersFromQuery(query) {
+    isSyncingFromRoute.value = true
+
+    const rawCats = typeof query?.category === 'string' ? query.category : ''
+    selectedCategories.value = rawCats
+        .split(',')
+        .map((c) => c.trim())
+        .filter((c) => VALID_CATEGORIES.has(c))
+
+    const rawTechs = typeof query?.tech === 'string' ? query.tech : ''
+    selectedTechs.value = rawTechs
+        .split(',')
+        .map((item) => normalizePortfolioTech(item))
+        .filter(Boolean)
+
+    if (typeof query?.q === 'string') {
+        searchQuery.value = query.q
+    } else if (typeof query?.tag === 'string' && query.tag.trim()) {
+        const cleanTag = query.tag.trim().replace(/^portfolio\.tags\./, '')
+        const tagKey = `portfolio.tags.${cleanTag}`
+        searchQuery.value = te(tagKey) ? t(tagKey) : cleanTag
+    } else {
+        searchQuery.value = ''
+    }
+
+    nextTick(() => {
+        isSyncingFromRoute.value = false
+    })
+}
+
+applyFiltersFromQuery(route.query)
+
+watch(
+    () => [route.query.category, route.query.tech, route.query.q, route.query.tag],
+    () => {
+        applyFiltersFromQuery(route.query)
+    }
+)
+
+watch(
+    [searchQuery, selectedCategories, selectedTechs],
+    () => {
+        if (isSyncingFromRoute.value) return
+
+        const nextQuery = { ...route.query }
+        delete nextQuery.tag
+
+        if (selectedCategories.value.length > 0) {
+            nextQuery.category = selectedCategories.value.join(',')
+        } else {
+            delete nextQuery.category
+        }
+
+        if (selectedTechs.value.length > 0) {
+            nextQuery.tech = selectedTechs.value.join(',')
+        } else {
+            delete nextQuery.tech
+        }
+
+        const trimmedSearch = searchQuery.value.trim()
+        if (trimmedSearch) {
+            nextQuery.q = trimmedSearch
+        } else {
+            delete nextQuery.q
+        }
+
+        router.replace({ query: nextQuery })
+    },
+    { deep: true }
+)
 
 const filteredProjects = computed(() => {
     return projects.value.filter(p => {
@@ -383,6 +480,21 @@ function closeModal() {
     router.push({ query: rest })
     const projectIndex = projects.value.findIndex(item => item.id === openedDetails.value.id)
     selectedProj.value = projectIndex
+}
+
+async function handleContactSimilar(selectedProject) {
+    if (!selectedProject?.slug) return
+    setContactReference(selectedProject.slug)
+    modalName.value = null
+    const rest = Object.fromEntries(
+        Object.entries(route.query).filter(([key]) => key !== 'project')
+    )
+    await router.push({ query: { ...rest, ref: selectedProject.slug } })
+    await nextTick()
+    const contactSection = document.querySelector('#contact')
+    if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' })
+    }
 }
 
 const initializeModalFromQuery = () => {
@@ -549,6 +661,40 @@ function goToProj() {}
                         display: grid;
                         place-items: center;
                         font-family: $font_secondary;
+                    }
+                }
+            }
+
+            &__categories{
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                align-items: center;
+
+                .category-btn{
+                    padding: 8px 16px;
+                    border-radius: 999px;
+                    border: 1px solid var(--text_color_transparent);
+                    background: var(--bg_color);
+                    color: var(--text_color_smooth);
+                    font-size: $size_14px;
+                    font-family: $font_secondary;
+                    font-weight: 500;
+                    text-transform: uppercase;
+                    letter-spacing: 0.03em;
+                    cursor: pointer;
+                    transition: $transition_default;
+
+                    &:hover{
+                        border-color: var(--primary);
+                        color: var(--text_color);
+                    }
+
+                    &.active{
+                        background: var(--primary);
+                        border-color: var(--primary);
+                        color: var(--pure_black);
+                        font-weight: 700;
                     }
                 }
             }
@@ -893,6 +1039,27 @@ function goToProj() {}
                             font-weight: normal;
                             color: var(--text_color_smooth);
                             text-transform: uppercase;
+                        }
+                        &__result{
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 8px;
+                            margin: 10px 0 0;
+                            padding: 6px 12px;
+                            border-radius: 8px;
+                            border: 1px solid rgba(138, 237, 19, 0.35);
+                            background-color: rgba(138, 237, 19, 0.08);
+                            color: var(--text_color);
+                            font-size: $size_12px;
+                            font-family: $font_secondary;
+                            font-weight: 600;
+                            line-height: 1.4;
+
+                            i {
+                                color: var(--primary_dark);
+                                font-size: $size_14px;
+                                flex-shrink: 0;
+                            }
                         }
                     }
                     &__footer{

@@ -23,16 +23,20 @@
                          :key="'l-' + n"
                          class="testimonials__section__marquee__track__group"
                          :class="{ 'is-paused': isPaused }"
+                         :aria-hidden="n > 1 ? 'true' : undefined"
                     >
-                        <article v-for="(item, i) in items"
-                                 :key="'l-' + n + '-' + i"
-                                 class="testimonials__card"
+                        <NuxtLink
+                            v-for="(item, i) in items"
+                            :key="'l-' + n + '-' + i"
+                            :to="localePath(`/portfolio/${item.projectSlug}`)"
+                            :tabindex="n > 1 ? -1 : undefined"
+                            class="testimonials__card"
                         >
                             <p class="testimonials__card__body">&ldquo;{{ $t(item.body) }}&rdquo;</p>
                             <div class="testimonials__card__author">
-                                <figure class="testimonials__card__author__avatar">
+                                <figure v-if="item.image" class="testimonials__card__author__avatar">
                                     <NuxtImg :src="item.image"
-                                             :alt="item.name"
+                                             :alt="item.nameKey ? $t(item.nameKey) : item.name"
                                              width="80"
                                              height="80"
                                              format="webp"
@@ -42,11 +46,15 @@
                                     />
                                 </figure>
                                 <div class="testimonials__card__author__info">
-                                    <strong class="testimonials__card__author__info__name">{{ item.name }}</strong>
+                                    <strong class="testimonials__card__author__info__name">{{ item.nameKey ? $t(item.nameKey) : item.name }}</strong>
                                     <span class="testimonials__card__author__info__role">{{ $t(item.role) }}</span>
                                 </div>
                             </div>
-                        </article>
+                            <span class="testimonials__card__link">
+                                {{ $t('testimonials.view_case') }}
+                                <AppIcon IconName="carlos-icon:arrow-up-right" />
+                            </span>
+                        </NuxtLink>
                     </div>
                 </div>
             </div>
@@ -55,8 +63,9 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from '#imports'
+import { ref, onMounted, onUnmounted, useLocalePath } from '#imports'
 
+const localePath = useLocalePath()
 const isPaused = ref(false)
 const marqueeRef = ref(null)
 
@@ -73,12 +82,14 @@ onMounted(() => document.addEventListener('click', handleDocumentClick))
 onUnmounted(() => document.removeEventListener('click', handleDocumentClick))
 
 const items = [
-    { name: 'InoveTech', role: 'testimonials.items.0.role', image: '/images/clients/InoveTech.png', body: 'testimonials.items.0.body' },
-    { name: 'Meu Maná', role: 'testimonials.items.1.role', image: '/images/clients/Meu-Mana.png', body: 'testimonials.items.1.body' },
-    { name: 'GoRango', role: 'testimonials.items.2.role', image: '/images/clients/GoRango.png', body: 'testimonials.items.2.body' },
-    { name: 'Dolce Amore', role: 'testimonials.items.3.role', image: '/images/clients/DolceAmore.png', body: 'testimonials.items.3.body' },
-    { name: 'Enjoy Brasil', role: 'testimonials.items.4.role', image: '/images/clients/Enjoy Brasil.png', body: 'testimonials.items.4.body' },
-    { name: 'AME', role: 'testimonials.items.5.role', image: '/images/clients/AME.png', body: 'testimonials.items.5.body' }
+    { name: 'InoveTech', role: 'testimonials.items.0.role', image: '/images/clients/InoveTech.png', body: 'testimonials.items.0.body', projectSlug: 'inovetech' },
+    { name: 'Meu Maná', role: 'testimonials.items.1.role', image: '/images/clients/Meu-Mana.png', body: 'testimonials.items.1.body', projectSlug: 'meu-mana' },
+    { name: 'GoRango', role: 'testimonials.items.2.role', image: '/images/clients/GoRango.png', body: 'testimonials.items.2.body', projectSlug: 'gorango-admin' },
+    { name: 'Dolce Amore', role: 'testimonials.items.3.role', image: '/images/clients/DolceAmore.png', body: 'testimonials.items.3.body', projectSlug: 'dolce-amore' },
+    { name: 'Enjoy Brasil', role: 'testimonials.items.4.role', image: '/images/clients/enjoy-brasil.png', body: 'testimonials.items.4.body', projectSlug: 'enjoy-brasil' },
+    { name: 'AME', role: 'testimonials.items.5.role', image: '/images/clients/AME.png', body: 'testimonials.items.5.body', projectSlug: 'cre-2026' },
+    { name: 'ChurchCora', role: 'testimonials.items.6.role', image: '/images/clients/ChurchCora.jpeg', body: 'testimonials.items.6.body', projectSlug: 'churchcora' },
+    { nameKey: 'testimonials.items.7.name', role: 'testimonials.items.7.role', body: 'testimonials.items.7.body', projectSlug: 'urna-eletronica' }
 ]
 </script>
 
@@ -153,6 +164,9 @@ const items = [
     background: linear-gradient(180deg, var(--bg_color_transparent), rgba(255,255,255,.02));
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
+    text-decoration: none;
+    color: var(--text_color);
+    cursor: pointer;
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 
     .dark-theme & {
@@ -230,6 +244,20 @@ const items = [
                 font-family: $font_secondary;
             }
         }
+    }
+
+    &__link {
+        margin-top: 14px;
+        padding-top: 10px;
+        border-top: 1px solid var(--text_color_transparent);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: $size_12px;
+        font-family: $font_secondary;
+        text-transform: uppercase;
+        font-weight: 600;
+        color: var(--primary_dark);
     }
 }
 </style>

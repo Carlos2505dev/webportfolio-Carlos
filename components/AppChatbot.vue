@@ -79,7 +79,7 @@
                     <div class="app-chatbot__window__message__bubble">
                         <p v-if="msg.isError" class="app-chatbot__window__message__error-icon">⚠️</p>
                         <p v-if="msg.title" class="app-chatbot__window__message__title">{{ msg.title }}</p>
-                        <p v-text="msg.content" /><span v-if="isTyping && idx === messages.length - 1 && msg.content" class="app-chatbot__window__message__cursor"/>
+                        <p v-html="formatMessage(msg.content)" /><span v-if="isTyping && idx === messages.length - 1 && msg.content" class="app-chatbot__window__message__cursor"/>
                     </div>
                 </div>
 
@@ -158,6 +158,17 @@ const scrollToBottom = async () => {
     if (messagesRef.value) {
         messagesRef.value.scrollTop = messagesRef.value.scrollHeight
     }
+}
+
+const formatMessage = (text) => {
+    if (!text) return ''
+    const escaped = String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+    return escaped.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
 }
 
 const toggleChat = () => {

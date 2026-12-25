@@ -17,12 +17,47 @@
 </template>
 
 <script setup>
-import { useI18n, useHead, useSeoMeta } from '#imports'
+import { computed, useI18n, useHead, useSeoMeta } from '#imports'
+import portfolio from '@/localData/portfolio'
+
 const { t, locale } = useI18n()
+const siteUrl = 'https://carlosnetodev.vercel.app'
+const allProjects = portfolio
+
+const portfolioCollectionJsonLd = computed(() => {
+    const prefix = locale.value === 'pt' ? '' : `/${locale.value}`
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        '@id': `${siteUrl}${prefix}/portfolio#collection`,
+        url: `${siteUrl}${prefix}/portfolio`,
+        name: t('seo.title_portfolio'),
+        description: t('seo.description_portfolio'),
+        inLanguage: locale.value === 'pt' ? 'pt-BR' : 'en-US',
+        author: { '@id': `${siteUrl}/#person` },
+        mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: allProjects.map((project, index) => ({
+                '@type': 'ListItem',
+                position: index + 1,
+                name: t(project.name),
+                url: `${siteUrl}${prefix}/portfolio/${project.slug}`
+            }))
+        }
+    }
+})
+
 useHead({
     htmlAttrs: {
         lang: locale
-    }
+    },
+    script: [
+        {
+            key: 'portfolio-collection-jsonld',
+            type: 'application/ld+json',
+            children: () => JSON.stringify(portfolioCollectionJsonLd.value)
+        }
+    ]
 })
 useSeoMeta({
     title: () => t('seo.title_portfolio'),
@@ -30,10 +65,6 @@ useSeoMeta({
     ogTitle: () => t('seo.title_portfolio'),
     ogDescription: () => t('seo.description_portfolio')
 })
-
-import portfolio from '@/localData/portfolio'
-
-const allProjects = portfolio
 
 </script>
 

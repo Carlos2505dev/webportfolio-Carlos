@@ -1,12 +1,27 @@
 html {
     scroll-behavior: smooth;
-    // &.dark-theme{
-    //     body{
-    //         @media(max-width: $br_mobile){
-    //             background-size: cover;
-    //         }
-    //     }
-    // }
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) transparent;
+}
+
+/* width */
+::-webkit-scrollbar {
+    width: 10px;
+
+    &-track {
+        background: transparent;
+    }
+
+    &-thumb {
+        background-color: var(--primary);
+        border-radius: 20px;
+        cursor: pointer;
+        transition: $transition_default;
+
+        &:hover {
+            background-color: var(--primary_dark);
+        }
+    }
 }
 
 body {
@@ -134,27 +149,6 @@ body {
     *::selection {
         background-color: var(--primary);
         color: var(--pure_black);
-    }
-
-    /* width */
-    ::-webkit-scrollbar {
-        width: 10px;
-
-        &-track {
-            background: transparent;
-        }
-
-        &-thumb {
-            background-color: var(--text_color_transparent);
-            border-radius: 20px;
-            cursor: pointer;
-            transition: $transition_default;
-
-            &:hover {
-                background-color: var(--text_color_smooth);
-            }
-        }
-
     }
 }
 

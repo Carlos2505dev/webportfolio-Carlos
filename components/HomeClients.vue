@@ -5,18 +5,20 @@
         </h2>
         <div class="about__clients__marquee">
             <ul class="about__clients__marquee__list container">
-                <li v-for="client in clients"
-                    :key="client.name"
+                <li v-for="clientItem in clients"
+                    :key="clientItem.name"
                     class="about__clients__marquee__list__item"
-                    @click="toggleClient(client)"
                 >
-                    <div class="client-content">
-                        <figure v-if="!client.active">
-                            <NuxtImg :src="client.image"
+                    <div
+                        :title="clientItem.name"
+                        class="client-content"
+                    >
+                        <figure>
+                            <NuxtImg :src="clientItem.image"
                                      width="140px"
                                      height="140px"
-                                     :alt="$t('common.client_logo_alt', { name: client.name })"
-                                     :title="client.name"
+                                     :alt="$t('common.client_logo_alt', { name: clientItem.name })"
+                                     :title="clientItem.name"
                                      format="webp"
                                      densities="x1 x2"
                                      quality="100"
@@ -24,23 +26,24 @@
                                      loading="lazy"
                             />
                         </figure>
-                        <span v-else class="client-name">{{ client.name }}</span>
                     </div>
                 </li>
             </ul>
             <ul class="about__clients__marquee__list container" aria-hidden="true">
-                <li v-for="client in clients"
-                    :key="client.name"
+                <li v-for="clientItem in clients"
+                    :key="clientItem.name"
                     class="about__clients__marquee__list__item"
-                    @click="toggleClient(client)"
                 >
-                    <div class="client-content">
-                        <figure v-if="!client.active">
-                            <NuxtImg :src="client.image"
+                    <div
+                        :title="clientItem.name"
+                        class="client-content"
+                    >
+                        <figure>
+                            <NuxtImg :src="clientItem.image"
                                      width="140px"
                                      height="140px"
-                                     :alt="$t('common.client_logo_alt', { name: client.name })"
-                                     :title="client.name"
+                                     :alt="$t('common.client_logo_alt', { name: clientItem.name })"
+                                     :title="clientItem.name"
                                      format="webp"
                                      densities="x1 x2"
                                      quality="100"
@@ -48,7 +51,6 @@
                                      loading="lazy"
                             />
                         </figure>
-                        <span v-else class="client-name">{{ client.name }}</span>
                     </div>
                 </li>
             </ul>
@@ -58,22 +60,20 @@
 
 <script setup>
 import { reactive } from '#imports'
-const clients = reactive([
-    { name: 'AME - Academia Ministerial do Espírito', image: 'images/clients/AME.png', active: false },
-    { name: 'Enjoy Brasil', image: 'images/clients/Enjoy Brasil.png', active: false },
-    { name: 'InoveTech - Conectando Ideias Inovadoras', image: 'images/clients/InoveTech.png', active: false },
-    { name: 'Meu Maná', image: 'images/clients/Meu-Mana.png', active: false },
-    { name: 'Confeitaria Dolce Amore', image: 'images/clients/DolceAmore.png', active: false },
-    { name: 'GoRango', image: 'images/clients/GoRango.png', active: false }
-])
+
+const clients = [
+    { name: 'AME - Academia Ministerial do Espírito', image: 'images/clients/AME.png', projectSlug: 'cre-2026' },
+    { name: 'Enjoy Brasil', image: 'images/clients/enjoy-brasil.png', projectSlug: 'enjoy-brasil' },
+    { name: 'InoveTech - Conectando Ideias Inovadoras', image: 'images/clients/InoveTech.png', projectSlug: 'inovetech' },
+    { name: 'Meu Maná', image: 'images/clients/Meu-Mana.png', projectSlug: 'meu-mana' },
+    { name: 'ChurchCora', image: 'images/clients/ChurchCora.jpeg', projectSlug: 'churchcora' },
+    { name: 'Confeitaria Dolce Amore', image: 'images/clients/DolceAmore.png', projectSlug: 'dolce-amore' },
+    { name: 'GoRango', image: 'images/clients/GoRango.png', projectSlug: 'gorango-admin' }
+]
 
 const client = reactive({
     title: 'clients.title'
 })
-
-function toggleClient(client) {
-    client.active = !client.active
-}
 </script>
 
 <style lang="scss" scoped>
@@ -138,7 +138,6 @@ function toggleClient(client) {
                 // background-color: var(--bg_color_smooth);
                 border-radius: 12px;
                 border: 1px solid var(--text_color_transparent);
-                cursor: pointer;
                 overflow: hidden;
                 
                 @media(max-width:$br_mobile){
@@ -171,9 +170,11 @@ function toggleClient(client) {
                     
                     img{
                         display: block;
+                        max-width: 85%;
                         max-height: 140px;
                         width: auto;
                         height: auto;
+                        object-fit: contain;
                         margin: auto;
                     }
                 }

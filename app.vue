@@ -11,11 +11,8 @@ const { t, locale } = useI18n()
 const route = useRoute()
 
 const siteUrl = 'https://carlosnetodev.vercel.app'
-const canonicalUrl = computed(() => {
-    const path = route.path
-    const query = route.query.project ? `?project=${route.query.project}` : ''
-    return `${siteUrl}${path}${query}`
-})
+// Canonical always points to the clean URL (never carries query params)
+const canonicalUrl = computed(() => `${siteUrl}${route.path}`)
 
 const ogLocale = computed(() => locale.value === 'pt' ? 'pt_BR' : 'en_US')
 
@@ -32,11 +29,18 @@ const jsonLd = computed(() => ({
             jobTitle: 'Fullstack Developer & Designer',
             description: t('jsonLd.personDescription'),
             url: siteUrl,
-            image: `${siteUrl}/avatar_website.webp`,
+            image: `${siteUrl}/OG_Image.webp`,
             sameAs: [
                 'https://www.linkedin.com/in/carlosbezerraneto/',
-                'https://github.com/Carlos2505dev'
+                'https://github.com/Carlos2505dev',
+                'https://www.instagram.com/carlos_neto2007/'
             ],
+            address: {
+                '@type': 'PostalAddress',
+                addressLocality: 'Salvador',
+                addressRegion: 'BA',
+                addressCountry: 'BR'
+            },
             knowsAbout: ['Vue.js', 'Nuxt', 'React', 'React Native', 'TypeScript', 'JavaScript', 'UI/UX Design', 'Supabase', 'PostgreSQL'],
             worksFor: {
                 '@type': 'Organization',
@@ -50,7 +54,17 @@ const jsonLd = computed(() => ({
             name: t('jsonLd.websiteName'),
             description: t('jsonLd.websiteDescription'),
             inLanguage: locale.value === 'pt' ? 'pt-BR' : 'en-US',
-            publisher: { '@id': `${siteUrl}/#person` }
+            publisher: { '@id': `${siteUrl}/#person` },
+            potentialAction: {
+                '@type': 'SearchAction',
+                target: {
+                    '@type': 'EntryPoint',
+                    urlTemplate: locale.value === 'pt'
+                        ? `${siteUrl}/portfolio?q={search_term_string}`
+                        : `${siteUrl}/${locale.value}/portfolio?q={search_term_string}`
+                },
+                'query-input': 'required name=search_term_string'
+            }
         }
     ]
 }))
@@ -82,9 +96,9 @@ useSeoMeta({
     description: () => t('seo.description'),
     ogDescription: () => t('seo.description'),
     keywords: () => t('seo.keywords'),
-    ogImage: '/avatar_website.webp',
-    ogImageWidth: 512,
-    ogImageHeight: 512,
+    ogImage: `${siteUrl}/OG_Image.webp`,
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
     ogImageAlt: () => t('seo.title'),
     ogUrl: canonicalUrl,
     ogSiteName: 'Carlos Neto',
@@ -93,7 +107,7 @@ useSeoMeta({
     twitterCard: 'summary_large_image',
     twitterTitle: () => t('seo.title'),
     twitterDescription: () => t('seo.description'),
-    twitterImage: '/avatar_website.webp',
+    twitterImage: `${siteUrl}/OG_Image.webp`,
     twitterCreator: '@carlosnetodev',
     author: 'Carlos Neto'
 })

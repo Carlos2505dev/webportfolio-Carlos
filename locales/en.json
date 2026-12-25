@@ -75,12 +75,22 @@
             "admin_panel": "Admin Panel",
             "dashboard": "Dashboard",
             "members_area": "Members Area",
-            "church": "Church"
+            "church": "Church",
+            "web_platform": "Web Platform",
+            "church_management": "Church Management",
+            "saas": "SaaS",
+            "automation": "Automation",
+            "desktop_application": "Desktop Application",
+            "java_swing": "Java Swing",
+            "mvc_architecture": "MVC Architecture",
+            "firebase_firestore": "Firebase Firestore",
+            "academic_project": "Academic Project"
         },
         "projects": {
             "1": {
                 "name": "Christian Mobile App Meu Maná - Your Pocket Bible",
                 "client": "Meu Maná | InoveTech",
+                "result": "Published on App Store & Play Store • 9 offline translations & AI",
                 "description": "<p>Meu Maná is the mobile app that goes beyond Bible reading to nurture a complete faith journey with interactive and transformative spiritual disciplines.</p><h3>Overview</h3><p>Christian apps are limited to the Bible as their only feature. Meu Maná innovates with an ecosystem that guides Christians in spiritual growth through prayer, fasting, testimonies, and reflections, in a light and interactive way.</p><h3>Key Features</h3><p><strong>Offline Bible Library:</strong> Nine complete JSON translations for offline reading, navigation, bookmarks, and image sharing, with instant version switching.</p><p><strong>AI Spiritual Assistant:</strong> Sabedoria, powered by Groq Llama 3.1 8B with streaming and cache. Trained to guide spiritual disciplines, it recognizes the user, suggests app modules, and responds from a specific knowledge base.</p><p><strong>Disciplines Ecosystem:</strong> Fasts with timer, background prayer alarms, intercessions, and testimonies with references. Synced via Supabase with offline queue.</p><h3>Advantages</h3><p><strong>Offline First Architecture:</strong> Operations queue locally and sync to Supabase when online, essential for users with intermittent connectivity.</p><p><strong>Contextual AI:</strong> Sabedoria knows the user and the app, following the ministry\u2019s theology. Streaming and redundant keys ensure fluidity on slow connections.</p><p><strong>Hybrid Monetization and Premium Design:</strong> RevenueCat manages two-tier subscriptions, Start.io displays ads for free users. Glassmorphism, gradients, custom fonts, and dark mode deliver a premium experience.</p><p>Meu Maná inspires Christians to organize their spiritual disciplines and have a guided journey with purpose.</p><p class=\"proprietary-notice\"><em>Source code is proprietary to InoveTech and is not publicly available.</em></p>",
                 "gallery": {
                     "0": "Bible",
@@ -89,9 +99,22 @@
                     "3": "Menu"
                 }
             },
+            "8": {
+                "name": "ChurchCora Integrated Church Management System",
+                "client": "ChurchCora",
+                "result": "Integrated management: smart scheduling, treasury & automations",
+                "description": "<p>ChurchCora centralizes the management of medium and large churches, connecting people, ministries, events, treasury, and leadership in a single integrated system.</p><h3>Overview</h3><p>Growing churches often rely on isolated spreadsheets and disconnected tools, causing rework and lack of clear visibility. ChurchCora solves this by integrating every area, from the church office to the treasury.</p><h3>Key Features</h3><p><strong>Command and Leadership Center:</strong> Role-based approvals, comparative indicators, board decision book, operational checklist for deacons, and complete change history.</p><p><strong>Smart Scheduling (SmartScale) and Events:</strong> Full event tracking and check-in, combined with volunteer suggestions based on recent workload, history, schedule conflicts, and qualifications.</p><p><strong>Financial, Office, and Membership Management:</strong> Treasury with revenues, expenses, ministry budgets, and monthly closing, integrated with people registry, assets, and visitor journeys.</p><h3>Advantages</h3><p><strong>Role-Based Security and Privacy:</strong> Each user only sees what belongs to their role, protecting sensitive data and financial information with strict access rules and a safe demo mode.</p><p><strong>Effortless Automations and Notifications:</strong> Automatic \"when something happens, do this\" rules generate tasks and reminders in-app and via email without technical knowledge.</p><p><strong>End-to-End Connected Ecosystem:</strong> From reception welcome to PDF reports and auditable spreadsheets, it eliminates daily bottlenecks and delivers strategic clarity for pastors and leaders.</p><p>ChurchCora is the digital core that transforms church administration into an organized, transparent operation ready to grow.</p><p class=\"proprietary-notice\"><em>Source code is proprietary to InoveTech and is not publicly available.</em></p>",
+                "gallery": {
+                    "0": "Landing Page",
+                    "1": "Command Center",
+                    "2": "Smart Scheduling",
+                    "3": "Treasury and Reports"
+                }
+            },
             "2": {
                 "name": "Vector Learn - Vector Learning Platform",
                 "client": "Unijorge (academic project)",
+                "result": "20+ active students • Open-source with 2D/3D simulators",
                 "description": "<p>Vector Learn is an open-source interactive educational platform that teaches vector mathematics with 3D simulations, gamification, and free content for STEM students.</p><h3>Overview</h3><p>Vector education has been dominated by abstract formulas, leaving students without geometric intuition. Vector Learn fills this gap by transforming abstractions into interactive, tangible experiences.</p><h3>Key Features</h3><p><strong>2D and 3D Simulators:</strong> 2D canvas with real-time sliders and Three.js scene with orbit controls allow students to manipulate vectors and visualize operations instantly, developing concrete geometric intuition.</p><p><strong>Gamification System:</strong> progression engine with XP, levels, streaks, badges, and QR-coded PDF certificates. Progress persists in the browser without registration.</p><p><strong>ENEM Question Bank:</strong> over 60 real college entrance exam questions with timed test mode, radar performance charts, and exportable PDF reports.</p><h3>Advantages</h3><p><strong>Ease of Learning:</strong> the visual and interactive approach reduces the friction between theory and understanding, allowing students to grasp complex concepts in minutes. <strong>Over 20 students</strong> have already benefited and use the platform daily in their vector studies.</p><p><strong>Premium Mobile Experience:</strong> responsive layout with swipe gestures, Vaul-powered bottom sheets, haptic feedback, and zen mode for distraction-free study, all optimized for mobile where most students access the platform.</p><p><strong>Free Course:</strong> from vectors on the plane to line integrals, with applications in machine learning, computer graphics, and physics, 100% free.</p><p>Vector Learn changes how you see vectors: from equations on a page to tools you can see, manipulate, and apply. The platform is constantly evolving with innovative contributions from the community.</p>",
                 "gallery": {
                     "0": "Main Screen",
@@ -103,6 +126,7 @@
             "3": {
                 "name": "Enjoy Brasil Tourism Mobile App",
                 "client": "Enjoy Brasil | InoveTech",
+                "result": "Published on App Store & Google Play • AI & 3 languages",
                 "description": "<p>Enjoy Brasil transforms how tourists discover, plan, and experience travels across Brazil with artificial intelligence.</p><h3>Overview</h3><p>Planning a trip through Brazil requires dozens of sources: outdated guides, scattered reviews, and generic search engines. Enjoy Brasil eliminates this noise with an ecosystem that plans itineraries, recommends places, and connects travelers intelligently.</p><h3>Key Features</h3><p><strong>AI Assistant Zé Turi:</strong> Chatbot that creates personalized itineraries by destination, days, and budget. A complete trip planner in the app.</p><p><strong>Traveler Connection Feed:</strong> Social feed with curated tabs that aggregates multimedia posts, itineraries, and reviews. Likes, comments, and shares create an active community around tourism.</p><p><strong>Gamification:</strong> 15 levels with rarity badges, missions, and leaderboard. Every interaction earns points and achievements, turning exploration into an engaging experience.</p><h3>Advantages</h3><p><strong>Native Experience:</strong> Animations on the native thread with Reanimated and Skia rendering. Every transition feels like a true native app.</p><p><strong>Contextual Notifications:</strong> Custom notification engine for welcome, reminders, social interactions, and profile verification. Each notification arrives at the right moment.</p><p><strong>Native Multilingual:</strong> Portuguese, English, and Spanish with automatic detection and PT-BR fallback. Every screen and notification is translated without manual setup.</p><p>Your next travel guide is not a map app. It\u2019s Enjoy Brasil.</p><p class=\"proprietary-notice\"><em>Source code is proprietary to InoveTech and is not publicly available.</em></p>",
                 "gallery": {
                     "0": "Homepage",
@@ -114,6 +138,7 @@
             "4": {
                 "name": "InoveTech Institutional Website",
                 "client": "InoveTech",
+                "result": "Conversion-focused corporate showcase with SEO",
                 "description": "<p>InoveTech is the corporate website of the software house InoveTech, which transforms visitors into leads and presents its portfolio with excellence.</p><h3>Overview</h3><p>Recently founded, InoveTech had no digital presence worthy of its potential. Without a professional website, it lost credibility and opportunities. It needed a showcase that communicates its value proposition, displays cases, and generates leads.</p><h3>Key Features</h3><p><strong>Interactive Portfolio with Real Cases:</strong> Three projects (Enjoy Brasil, Meu Maná, AME) are presented with mockups, tech stack, and a dedicated page with a screen gallery, proving the company\u2019s competence.</p><p><strong>Structured Lead Capture Form:</strong> Complete form with name, company, project type, and deadline, sent via EmailJS with a unique lead ID trackable in the sales funnel.</p><p><strong>R.E.D.E. Methodology with Visual Demonstration:</strong> Four steps presented with an interactive before/after slider that transforms an abstract concept into concrete evidence for the visitor.</p><h3>Advantages</h3><p><strong>Experience that Sells:</strong> Animations with Framer Motion and GSAP, SPA routing with View Transitions, and three-language support create a fluid navigation.</p><p><strong>Portfolio with Real Results:</strong> The three cases have applications published on Google Play and App Store, with functional links and detailed tech stack that prove end-to-end delivery.</p><p><strong>SEO and Organic Reach:</strong> Specialized semantic markup helps search engines understand and highlight the site in results, while intelligent loading delivers speed on any device. The result is a site found by clients in Brazil and worldwide.</p><p>Every section, animation, and component was designed to convert visitors into leads. This site does not just represent InoveTech, it sells.</p><p class=\"proprietary-notice\"><em>Source code is proprietary to InoveTech and is not publicly available.</em></p>",
                 "gallery": {
                     "0": "Landing page desktop version",
@@ -123,12 +148,14 @@
             "5": {
                 "name": "Dolce Amore Confectionery Menu",
                 "client": "Dolce Amore",
+                "result": "Structured menu with immediate sales impact",
                 "description": "<p>Dolce Amore Confectionery is a descriptive menu that translates the art of pastry chef Thais Nascimento into objective and affectionate information, guiding customers in choosing the perfect sweet for their celebrations.</p><h3>Overview</h3><p>Dolce Amore had an unprofessional menu that failed to convert customer interest into actual orders. I worked together with the brand to restructure a completely new menu with clear prices, organized categories, and purchase conditions that build trust and drive decisions.</p><h3>Key Features</h3><p><strong>Custom Budget for Author Cakes:</strong> Customers describe their cake vision via contact channels, ensuring artistry and premium ingredients are accurately priced.</p><p><strong>Price Catalog by Size and Yield:</strong> Diameters from 12cm to 22cm with exact slice yields and fixed prices for instant cost-benefit calculation.</p><p><strong>Detailed Guide to Flavors and Decorations:</strong> Cake bases, fillings, and decorative items organized with clear surcharges and starting prices for full autonomy.</p><h3>Advantages</h3><p><strong>Transparency and Accuracy:</strong> Per-slice yield, clear lead times, and down payment terms eliminate surprises, reducing cancellations and rework.</p><p><strong>User-Centered Architecture:</strong> The narrative introduces the pastry chef before products, humanizing the brand, while a checklist guides customers from doubt to action.</p><p><strong>Conversion Through Sensory Design:</strong> Textures and affections with names like \"Moranguinho\" turn the menu into a silent salesperson that increases order closing rates.</p><p>Dolce Amore now has a menu that does not just display products, it converts lookers into buyers and questions into orders.</p>",
                 "gallery": {}
             },
             "6": {
                 "name": "GoRango Admin Panel - MVP",
                 "client": "InoveTech",
+                "result": "Full admin panel & MVP delivered in record time",
                 "description": "<p>GoRango Admin is an MVP of an administrative panel for GoRango, a multi-category delivery system that unifies partners, delivery drivers, orders, and finances in Brazil.</p><h3>Overview</h3><p>Brazilian merchants lack an integrated platform to manage deliveries. This MVP delivers the core of GoRango for restaurants, markets, and pharmacies to control orders, track delivery drivers, and view metrics, validating the proposal.</p><h3>Key Features</h3><p><strong>Order Management and Operations:</strong> Unifies the order lifecycle with filters, search, and export. Delivery drivers use gamification with Bronze to Diamond levels, proving engagement.</p><p><strong>Monitoring and Analytics:</strong> Leaflet map displays partners and delivery drivers. Revenue and volume charts are complemented by conversion, retention, and NPS metrics.</p><p><strong>Financial Management and Marketing:</strong> Visibility over GMV, take rate, and commissions with PDF and CSV reports. Campaigns with ROI, coupons, and the GoClub program test monetization and loyalty.</p><h3>Advantages</h3><p><strong>Fast Validation:</strong> Modern technologies deliver a professional experience with a customizable theme and AI-assisted development that sped up prototyping and reduced time between iterations, accelerating user validation.</p><p><strong>Architecture Ready for Scale:</strong> The system loads content on demand with speed. Server communication is ready for real use, swapping test data for real data without starting over.</p><p><strong>Built-in Regulatory Compliance:</strong> LGPD on the frontend with a cookie banner and privacy pages eliminates regulatory risk from the first delivery.</p><p>In a market where every minute of delay costs customers, GoRango Admin proves it is possible to deliver real value with a solid MVP before scaling.</p><p class=\"proprietary-notice\"><em>Source code is proprietary to InoveTech and is not publicly available.</em></p>",
                 "gallery": {
                     "0": "Overview",
@@ -141,6 +168,7 @@
             "7": {
                 "name": "Landing Page and Members Area for CRE 2026",
                 "client": "Igreja Verbo da Vida Cabula",
+                "result": "300+ active participants on the platform from day one",
                 "description": "<p>Conferencia Rios do Espirito and its digital ecosystem unite a landing page with an exclusive portal for Christian event participants.</p><h3>Overview</h3><p>Religious events often lose contact with their audience after ticket sales. I, as a volunteer from the Media and Communication department of Igreja Verbo da Vida Cabula, helped avoid this problem by building two products: a sales landing page and a restricted site for attendees.</p><h3>Key Features</h3><p><strong>Landing Page with Sales:</strong> Site with video, countdown timer, 3D carousel of ministers, schedule, map, FAQ, and tickets integrated with Tiketo. Built to rank on Google and convert visitors.</p><p><strong>Restricted Attendee Site:</strong> Portal where conference attendees access official photos, full recordings, playlists, and the WhatsApp group throughout the entire event, from day one.</p><p><strong>Feedback and Testimonials:</strong> Attendees rate what they liked and what can be improved, and share testimonials about their conference experience.</p><h3>Advantages</h3><p><strong>Pre-to-Post Journey:</strong> The ecosystem delivers a continuous experience: purchase through the landing page and access to the restricted portal starting from the first day of the conference.</p><p><strong>Complete and Professional Product:</strong> Two sites with a unique visual identity, logo, palette, and exclusive typography. The landing page sells the event dream, and the portal delivers content only attendees deserve to have.</p><p><strong>Ease of Access:</strong> <strong>Over 300 people</strong> used the application from landing page to exclusive site. No install, no account creation, just click the link and go. Everything works directly in the browser, on mobile or desktop.</p><p>Conferencia Rios do Espirito is born digital to live beyond the event days.</p>",
                 "gallery": {
                     "0": "Hero Section - Landing Page",
@@ -152,16 +180,28 @@
                     "landing_page": "Landing Page",
                     "restricted_site": "Restricted Site"
                 }
+            },
+            "9": {
+                "name": "Electronic Voting Machine Simulation",
+                "client": "Unijorge (academic project)",
+                "result": "MVC architecture with dual persistence (Local TSV + Firebase Firestore) and animated tally",
+                "description": "<p>Electronic Voting Machine Simulation is a desktop application that reproduces the complete flow of a Brazilian election, combining clean code organization, dual storage, and an animated tally screen.</p><h3>Overview</h3><p>Academic voting simulators often mix screen layout, election rules, and data storage into a single hard-to-maintain block. This project solves that by separating each responsibility into layers (MVC), allowing switching between local files and Firebase cloud sync without changing the interface.</p><h3>Key Features</h3><p><strong>Complete Voting Flow:</strong> Simulates poll worker session opening and closing (code 99999 + CONFIRMA), 5-digit City Councilor and 2-digit Mayor voting, CORRIGE and BRANCO keys, plus automatic null-vote warnings.</p><p><strong>Dual Storage (Local and Cloud):</strong> Saves all votes locally in a TSV file (data/votes.tsv) for offline use and, when connected to Firebase Firestore, syncs candidates and votes in real time to the cloud.</p><p><strong>Animated Vote Tally Screen:</strong> At closing, displays the top four mayoral candidates with animated bars, percentages, and counters, applying the 50.1% threshold to determine ELECTED or RUNOFF, with a machine counter and closing audio.</p><h3>Advantages</h3><p><strong>Clean and Flexible Organization:</strong> Separating interface, rules, and database lets the visual design or storage method evolve independently, following solid Object-Oriented Programming practices.</p><p><strong>Immediate Local Execution:</strong> Even without cloud credentials, the system can be compiled and tested locally via PowerShell, making demos and grading easy on any Windows computer.</p><p><strong>Visual and Audio Fidelity:</strong> Reproduces the real voting machine experience with candidate photo, number, name, and party, plus a clear tally with custom fonts and classic sound feedback.</p><p>Developed for the Object-Oriented Programming course at Unijorge, the project brings together software engineering, cloud database, and desktop UI in a solution praised by the class and professor.</p>",
+                "gallery": {
+                    "0": "City Councilor Voting",
+                    "1": "Mayor Voting",
+                    "2": "Animated Vote Tally Screen"
+                }
             }
         }
     },
     "portfolio_page": {
         "title": "Portfolio",
         "subtitle": "My portfolio reflects my work as a <strong>Fullstack Developer & Designer</strong> with end-to-end digital solutions where design, code, and purpose come together.",
-        "search_placeholder": "Search projects by name or client...",
+        "search_placeholder": "Search by name, client, tag, or keyword...",
         "filter_all": "All",
         "filter_mobile": "Mobile",
         "filter_web": "Web",
+        "filter_desktop": "Desktop",
         "filter_ux_ui": "UX/UI",
         "no_results": "No projects found matching your filters.",
         "filter_toggle": "Toggle filters",
@@ -247,7 +287,21 @@
         "title": "Let's make magic happen!",
         "subtitle": "From initial concept to final product, I strive for excellence in every project. Let's make something great together. Hit me up and let's kick off your project now!",
         "cta": "Get in Touch",
-        "whatsapp_message": "Hi! I came through your portfolio and would like to know more about your services."
+        "whatsapp_message": "Hi! I came through your portfolio and would like to know more about your services.",
+        "reference_label": "Selected reference:",
+        "reference_clear": "Remove reference",
+        "whatsapp_similar_message": "Hi! I came through your portfolio and would like to talk about a project similar to \"{project}\".",
+        "email_similar_subject": "Project similar to {project}",
+        "email_similar_body": "Hi Carlos,\n\nI saw the \"{project}\" project on your portfolio and would like to discuss a similar solution for my business."
+    },
+    "project_detail": {
+        "similar_cta_title": "Liked this result?",
+        "similar_cta_subtitle": "We can build a tailored solution inspired by this project.",
+        "similar_cta_button": "I want a similar project",
+        "related_title": "Related projects",
+        "related_subtitle": "Other works with shared technologies or challenges",
+        "previous_project": "Previous project",
+        "next_project": "Next project"
     },
     "lang": {
         "en": "English",
@@ -323,8 +377,18 @@
             {
                 "role": "Coordinator, AME",
                 "body": "Platform for over 300 people working perfectly from day one. Quality and commitment that make all the difference."
+            },
+            {
+                "role": "Leadership, ChurchCora",
+                "body": "Complete system that unified church scheduling, treasury, and office operations in one place, bringing clarity and agility to the entire leadership."
+            },
+            {
+                "name": "OOP Professor",
+                "role": "Unijorge • Object-Oriented Programming",
+                "body": "The layered architecture was very well structured. Separating the interface, election rules, and dual persistence in TSV and Firebase showed real mastery of OOP and exceeded expectations for the course."
             }
-        ]
+        ],
+        "view_case": "View case"
     },
     "chatbot": {
         "title": "AI Assistant",
@@ -356,7 +420,7 @@
         "description": "Explore the portfolio of Carlos Neto, Fullstack Developer and UI/UX Designer. Specialist in end-to-end digital solutions, blending creative design and robust development to deliver websites and apps that turn ideas into real impact.",
         "title_home": "Carlos Neto | Fullstack Mobile & Web Developer: Portfolio",
         "title_portfolio": "Portfolio | Carlos Neto: Fullstack Developer & Designer",
-        "description_home": "Explore the portfolio of Carlos Neto, Fullstack Developer and UI/UX Designer. Specialist in end-to-end digital solutions, blending creative design and robust development to deliver websites and apps that turn ideas into real impact.",
+        "description_home": "Portfolio of Carlos Neto, fullstack developer and UI/UX designer: mobile apps, websites and landing pages from concept to deploy. View the projects and let's talk about yours.",
         "description_portfolio": "View Carlos Neto's projects: mobile apps, web platforms, landing pages, and complete systems. Fullstack Developer specialized in React Native, Vue.js, Nuxt, and Supabase.",
         "keywords": "carlos neto, fullstack developer, ui ux designer, dev portfolio, web development, website creation, app design, freelancer developer, ui ux portfolio, frontend development, backend development, vuejs developer, nuxt developer, react developer, mobile development, freelancer, system development, responsive design, figma prototyping, digital consulting, javascript developer, typescript developer, rest api, supabase developer, react native developer, digital creative, agile development, professional landing pages"
     },

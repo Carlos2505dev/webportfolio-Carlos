@@ -14,9 +14,25 @@
             <p class="contact__cta__subtitle">
                 {{ $t(contact.subtitle) }}
             </p>
+            <div v-if="referencedProject" class="contact__cta__reference">
+                <span class="contact__cta__reference__label">
+                    {{ $t('contact.reference_label') }}
+                </span>
+                <strong class="contact__cta__reference__name">
+                    {{ $t(referencedProject.name) }}
+                </strong>
+                <button
+                    type="button"
+                    class="contact__cta__reference__clear"
+                    :aria-label="$t('contact.reference_clear')"
+                    @click="clearContactReference"
+                >
+                    <AppIcon IconName="ph:x-bold" />
+                </button>
+            </div>
             <div class="contact__cta__buttons">
 
-                <AppButton class="primary lg" hasLink="mailto:carlosbezerrajr2007@gmail.com">
+                <AppButton class="primary lg" :hasLink="emailHref">
                     {{ $t(contact.button) }}
                     <AppIcon IconName="carlos-icon:arrow-up-right" />
                 </AppButton>
@@ -62,11 +78,25 @@
 
 <script setup>
 import { reactive, computed } from '#imports'
+import { useContactReference } from '@/composables/useContactReference'
 
 const { t } = useI18n()
+const { referencedProject, clearContactReference } = useContactReference()
+
+const emailHref = computed(() => {
+    const base = 'mailto:carlosbezerrajr2007@gmail.com'
+    if (!referencedProject.value) return base
+    const projectName = t(referencedProject.value.name)
+    const subject = encodeURIComponent(t('contact.email_similar_subject', { project: projectName }))
+    const body = encodeURIComponent(t('contact.email_similar_body', { project: projectName }))
+    return `${base}?subject=${subject}&body=${body}`
+})
 
 const whatsappUrl = computed(() => {
-    const message = encodeURIComponent(t('contact.whatsapp_message'))
+    const messageText = referencedProject.value
+        ? t('contact.whatsapp_similar_message', { project: t(referencedProject.value.name) })
+        : t('contact.whatsapp_message')
+    const message = encodeURIComponent(messageText)
     return `https://wa.me/5571987848522?text=${message}`
 })
 
@@ -120,6 +150,47 @@ const contact = reactive({
             font-size: $size_20px;
             color: var(--pure_black);
             margin-bottom: 40px;
+        }
+        &__reference{
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 10px 16px;
+            margin-bottom: 24px;
+            border-radius: 999px;
+            background-color: rgba(19, 19, 21, 0.12);
+            border: 1px solid rgba(19, 19, 21, 0.25);
+            color: var(--pure_black);
+            font-family: $font_secondary;
+            font-size: $size_14px;
+
+            &__label {
+                opacity: 0.85;
+            }
+
+            &__name {
+                font-weight: 700;
+            }
+
+            &__clear {
+                display: grid;
+                place-items: center;
+                width: 22px;
+                height: 22px;
+                border: none;
+                border-radius: 50%;
+                background-color: var(--pure_black);
+                color: var(--primary);
+                cursor: pointer;
+                font-size: $size_12px;
+                transition: $transition_default;
+
+                &:hover {
+                    transform: scale(1.1);
+                }
+            }
         }
         &__buttons{
             display: flex;

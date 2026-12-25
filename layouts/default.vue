@@ -1,9 +1,9 @@
 <template>
     <div class="body-container">
         <!-- Reading progress bar -->
-        <div 
+        <div
             v-show="!isModalOpen"
-            class="reading-progress" 
+            class="reading-progress"
             :class="{ 'reading-progress--over-contact': isOverContact }"
             :style="{ '--progress': scrollProgress + '%' }"
             role="progressbar"
@@ -17,8 +17,7 @@
             <slot />
         </main>
         <TheFooter />
-        <!-- Chatbot toggle temporarily disabled until backend deploy is verified -->
-        <!-- <AppChatbot v-if="!isProjectPage" /> -->
+        <AppChatbot v-if="!isProjectPage" />
     </div>
 </template>
 

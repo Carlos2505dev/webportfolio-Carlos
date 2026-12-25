@@ -54,6 +54,10 @@
                             <h3 class="portfolio__section__container__projects__item__contain__body__subtitle">
                                 {{ $t(project.client) }}
                             </h3>
+                            <p v-if="project.result" class="portfolio__section__container__projects__item__contain__body__result">
+                                <AppIcon IconName="ph:trend-up-bold" />
+                                <span>{{ $t(project.result) }}</span>
+                            </p>
                         </div>
                         <footer class="portfolio__section__container__projects__item__contain__footer project-titles">
                             <ul class="portfolio__section__container__projects__item__contain__footer__tags">
@@ -61,7 +65,13 @@
                                     :key="tag"
                                     class="portfolio__section__container__projects__item__contain__footer__tags__item"
                                 >
-                                    {{ $t(tag) }}
+                                    <NuxtLink
+                                        :to="localePath({ path: '/portfolio', query: { tag: getTagKey(tag) } })"
+                                        class="portfolio__section__container__projects__item__contain__footer__tags__link"
+                                        @click.stop
+                                    >
+                                        {{ $t(tag) }}
+                                    </NuxtLink>
                                 </li>
                             </ul>
 
@@ -114,6 +124,7 @@
             <HomePortfolioProjectModal :projectDetails="openedDetails"
                                        :openedModal="showModal"
                                        @close:modal="closeModal"
+                                       @contact:similar="handleContactSimilar"
             />
 
         </div>
@@ -121,13 +132,20 @@
 </template>
 
 <script setup>
-import { ref, toRefs, computed, watch } from '#imports'
+import { ref, toRefs, computed, watch, nextTick, useLocalePath } from '#imports'
 import { useRouter, useRoute } from 'vue-router'
+import { useContactReference } from '@/composables/useContactReference'
 
 const { t } = useI18n()
+const localePath = useLocalePath()
+
+function getTagKey(tag) {
+    return typeof tag === 'string' ? tag.split('.').pop() : ''
+}
 
 const router = useRouter()
 const route = useRoute()
+const { setContactReference } = useContactReference()
 
 const props = defineProps({
     projects: {
@@ -221,6 +239,21 @@ function closeModal() {
     const projectIndex = projects.value.findIndex(item => item.id === openedDetails.value.id)
     selectedProj.value = projectIndex
     goToProj(selectedProj.value)
+}
+
+async function handleContactSimilar(selectedProject) {
+    if (!selectedProject?.slug) return
+    setContactReference(selectedProject.slug)
+    modalName.value = null
+    const rest = Object.fromEntries(
+        Object.entries(route.query).filter(([key]) => key !== 'project')
+    )
+    await router.push({ query: { ...rest, ref: selectedProject.slug } })
+    await nextTick()
+    const contactSection = document.querySelector('#contact')
+    if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' })
+    }
 }
 
 const initializeModalFromQuery = () => {
@@ -409,6 +442,27 @@ initializeModalFromQuery()
                             color: var(--text_color_smooth);
                             text-transform: uppercase;
                         }
+                        &__result{
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 8px;
+                            margin: 10px 0 0;
+                            padding: 6px 12px;
+                            border-radius: 8px;
+                            border: 1px solid rgba(138, 237, 19, 0.35);
+                            background-color: rgba(138, 237, 19, 0.08);
+                            color: var(--text_color);
+                            font-size: $size_12px;
+                            font-family: $font_secondary;
+                            font-weight: 600;
+                            line-height: 1.4;
+
+                            i {
+                                color: var(--primary_dark);
+                                font-size: $size_14px;
+                                flex-shrink: 0;
+                            }
+                        }
                         .button{
                             margin-block: 24px;
 
@@ -440,6 +494,17 @@ initializeModalFromQuery()
                                 text-transform: uppercase;
                                 font-weight: 600;
                                 border: 1px solid var(--primary);
+                                transition: $transition_default;
+
+                                &:hover {
+                                    background-color: var(--primary);
+                                    color: var(--pure_black);
+                                }
+                            }
+                            &__link{
+                                color: inherit;
+                                text-decoration: none;
+                                display: inline-block;
                             }
                         }
                     }

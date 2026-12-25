@@ -70,7 +70,11 @@
                 <strong>
                     {{ $t(about.tools) }}
                 </strong>
-                <AppStackSkills :stacks="stackLogos" />
+                <AppStackSkills
+                    :stacks="stackLogos"
+                    clickable
+                    @select:stack="goToPortfolioWithTech"
+                />
             </div>
 
             <div class="about__section__container__buttons">
@@ -95,9 +99,17 @@
 </template>
 
 <script setup>
-import { reactive, computed } from '#imports'
+import { reactive, computed, navigateTo, useLocalePath } from '#imports'
+import { normalizePortfolioTech } from '@/composables/projectNavigation'
 
 const colorMode = useColorMode()
+const localePath = useLocalePath()
+
+function goToPortfolioWithTech(stack) {
+    const normalizedTech = normalizePortfolioTech(stack?.name)
+    if (!normalizedTech) return
+    navigateTo(localePath({ path: '/portfolio', query: { tech: normalizedTech } }))
+}
 const stackLogos = computed(() => [
     {logo: 'devicon:figma', name: 'Figma'},
     {logo: 'devicon:canva', name: 'Canva'},
@@ -108,21 +120,21 @@ const stackLogos = computed(() => [
     {logo: 'devicon:react', name: 'React.JS | React Native'},
     {logo: colorMode.value === 'dark' ? 'simple-icons:expo' : 'logos:expo-icon', name: 'Expo'},
     {logo: 'devicon:tailwindcss', name: 'Tailwind CSS'},
-    {logo: 'devicon:sass', name: 'Sass'},
+    {logo: 'carlos-icon:firebase', name: 'Firebase'},
     {logo: 'logos:supabase-icon', name: 'Supabase'},
-    {logo: colorMode.value === 'dark' ? 'carlos-icon:mysql' : 'devicon:mysql', name: 'MySQL'},
+    {logo: 'carlos-icon:mysql', name: 'MySQL'},
     {logo: 'carlos-icon:postgresql', name: 'PostgreSQL'},
+    {logo: 'carlos-icon:java', name: 'Java'},
     {logo: 'logos:visual-studio-code', name: 'Visual Studio Code'},
     {logo: 'devicon:git', name: 'Git'},
     {logo: colorMode.value === 'dark' ? 'simple-icons:github' : 'devicon:github', name: 'GitHub'},
     {logo: 'carlos-icon:vitejs', name: 'Vite'},
     {logo: 'carlos-icon:claude-color', name: 'Claude Code'},
     {logo: 'carlos-icon:codex', name: 'Codex | ChatGPT'},
-    {logo: 'carlos-icon:antigravity', name: 'Google Antigravity'},
-    {logo: 'carlos-icon:trae', name: 'TRAE AI'},
-    {logo: 'carlos-icon:lovable', name: 'Lovable'},
-    {logo: 'carlos-icon:replit', name: 'Replit'},
-    {logo: colorMode.value === 'dark' ? 'simple-icons:vercel' : 'logos:vercel-icon', name: 'Vercel'},
+    {logo: 'carlos-icon:vitest', name: 'Vitest'},
+    {logo: 'carlos-icon:playwright', name: 'Playwright'},
+    {logo: 'carlos-icon:nodedotjs-mono', name: 'Node.js'},
+    {logo: 'carlos-icon:jest', name: 'Jest'},
     {logo: colorMode.value === 'dark' ? 'carlos-icon:app-store-white' : 'carlos-icon:app-store-mono', name: 'Apple Store'},
     {logo: 'carlos-icon:google-play', name: 'Google Play Store'},
     {logo: 'carlos-icon:revenuecat', name: 'RevenueCat'}

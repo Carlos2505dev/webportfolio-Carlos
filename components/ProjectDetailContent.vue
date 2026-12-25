@@ -2,10 +2,14 @@
     <div class="project-detail">
         <div class="project-detail__description">
             <header class="project-detail__description__header">
-                <h2 class="project-detail__description__header__title">{{ $t(project.name) }}</h2>
-                <h3 class="project-detail__description__header__subtitle">
+                <h1 class="project-detail__description__header__title">{{ $t(project.name) }}</h1>
+                <h2 class="project-detail__description__header__subtitle">
                     {{ $t(project.client) }}
-                </h3>
+                </h2>
+                <div v-if="project.result" class="project-detail__description__header__result">
+                    <AppIcon IconName="ph:trend-up-bold" />
+                    <span>{{ $t(project.result) }}</span>
+                </div>
                 <ul class="project-detail__description__header__tags">
                     <li v-for="tag in project.tags"
                         :key="tag"
@@ -89,7 +93,7 @@
                                :hasLink="project.app_store_url"
                                target="_blank"
                     >
-                        <AppIcon IconName="carlos-icon:app-store-white" />
+                        <AppIcon IconName="carlos-icon:app-store-mono" />
                         {{ $t('common.view_app_store') }}
                     </AppButton>
                     <AppButton v-if="project.play_store_url"
@@ -150,6 +154,11 @@
             </li>
         </ul>
     </div>
+    <ProjectDetailContinuation
+        :project="project"
+        @select:project="emits('select:project', $event)"
+        @contact:similar="emits('contact:similar', $event)"
+    />
 </template>
 
 <script setup>
@@ -164,6 +173,8 @@ const props = defineProps({
 })
 
 const { project } = toRefs(props)
+
+const emits = defineEmits(['select:project', 'contact:similar'])
 
 const showGithubDropdown = ref(false)
 const showLiveDropdown = ref(false)
@@ -224,6 +235,27 @@ const hasActions = computed(() => {
                 font-family: $font_tertiary;
                 color: var(--text_color_smooth);
                 text-transform: uppercase;
+            }
+            &__result{
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                margin-top: 14px;
+                padding: 8px 14px;
+                border-radius: 10px;
+                border: 1px solid rgba(138, 237, 19, 0.4);
+                background-color: rgba(138, 237, 19, 0.1);
+                color: var(--text_color);
+                font-size: $size_14px;
+                font-family: $font_secondary;
+                font-weight: 600;
+                line-height: 1.4;
+
+                i {
+                    color: var(--primary_dark);
+                    font-size: $size_16px;
+                    flex-shrink: 0;
+                }
             }
             &__tags{
                 margin-block: 20px;

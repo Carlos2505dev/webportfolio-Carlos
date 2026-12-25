@@ -1,5 +1,5 @@
 <template>
-    <i>
+    <i :class="props.class">
         <Icon :name="props.IconName" />
     </i>
 </template>
@@ -9,6 +9,10 @@ const props = defineProps({
     IconName: {
         type: String,
         default: 'ph:caret-right'
+    },
+    class: {
+        type: String,
+        default: ''
     }
 })
 </script>

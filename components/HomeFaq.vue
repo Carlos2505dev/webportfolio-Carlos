@@ -18,7 +18,9 @@
 </template>
 
 <script setup>
-import { computed } from '#imports'
+import { computed, useHead, useI18n } from '#imports'
+
+const { t } = useI18n()
 
 const faq = {
     title: 'faq.title',
@@ -60,6 +62,31 @@ const faqCategories = computed(() => [
         ]
     }
 ])
+
+// FAQPage structured data (mirrors the questions rendered above)
+const faqJsonLd = computed(() => ({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqCategories.value.flatMap(category =>
+        category.items.map(item => ({
+            '@type': 'Question',
+            name: t(item.q),
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: t(item.a)
+            }
+        }))
+    )
+}))
+
+useHead({
+    script: [
+        {
+            type: 'application/ld+json',
+            children: () => JSON.stringify(faqJsonLd.value)
+        }
+    ]
+})
 </script>
 
 <style lang="scss" scoped>

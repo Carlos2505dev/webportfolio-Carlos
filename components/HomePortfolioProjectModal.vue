@@ -1,14 +1,25 @@
 <template>
-    <AppModal class="modal__project"
+    <AppModal ref="modalRef"
+              class="modal__project"
               :openedModal="openedModal"
               @close:modal="closeModal"
     >
-        <ProjectDetailContent v-if="projectDetails" :project="projectDetails" />
+        <ProjectDetailContent
+            v-if="projectDetails"
+            :project="projectDetails"
+            @select:project="handleSelectProject"
+            @contact:similar="handleContactSimilar"
+        />
     </AppModal>
 </template>
 
 <script setup>
-import { toRefs } from '#imports'
+import { nextTick, ref, toRefs } from '#imports'
+import { useRoute, useRouter } from 'vue-router'
+
+const route = useRoute()
+const router = useRouter()
+const modalRef = ref(null)
 
 const props = defineProps({
     projectDetails: {
@@ -23,9 +34,22 @@ const props = defineProps({
 
 const { projectDetails, openedModal } = toRefs(props)
 
-const emits = defineEmits(['close:modal'])
+const emits = defineEmits(['close:modal', 'contact:similar'])
 function closeModal(){
     emits('close:modal')
+}
+
+async function handleSelectProject(targetSlug) {
+    await router.push({ query: { ...route.query, project: targetSlug } })
+    await nextTick()
+    const scrollContainer = modalRef.value?.$el?.querySelector('.app__modal__container__content')
+    if (scrollContainer) {
+        scrollContainer.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+}
+
+function handleContactSimilar(selectedProject) {
+    emits('contact:similar', selectedProject)
 }
 </script>
 

@@ -11,13 +11,14 @@ const portfolio = [
         ],
         name: 'portfolio.projects.1.name',
         client: 'portfolio.projects.1.client',
+        result: 'portfolio.projects.1.result',
         description: 'portfolio.projects.1.description',
         stacks: [
             { logo: 'devicon:react', name: 'React.js / React Native' },
             { logo: 'simple-icons:expo', name: 'Expo' },
             { logo: 'logos:supabase-icon', name: 'Supabase' },
             { logo: 'carlos-icon:postgresql', name: 'PostgreSQL' },
-            { logo: 'carlos-icon:app-store-white', name: 'Apple Store' },
+            { logo: 'carlos-icon:app-store-mono', name: 'Apple Store' },
             { logo: 'carlos-icon:google-play', name: 'Play Store' },
             { logo: 'carlos-icon:revenuecat', name: 'RevenueCat' }
         ],
@@ -31,35 +32,67 @@ const portfolio = [
         play_store_url: 'https://play.google.com/store/apps/details?id=com.inovetech.meumana&hl=pt'
     },
     {
-        id: 2,
-        slug: 'vector-learn',
-        image: '/images/portfolio/vectorlearn_cover.webp',
+        id: 8,
+        slug: 'churchcora',
+        image: '/images/portfolio/churchcora_cover.webp',
         gallery: [
-            { image: '/images/portfolio/vectorlearn/principal.webp', title: 'portfolio.projects.2.gallery.0' },
-            { image: '/images/portfolio/vectorlearn/simulador.webp', title: 'portfolio.projects.2.gallery.1' },
-            { image: '/images/portfolio/vectorlearn/aplicacoes.webp', title: 'portfolio.projects.2.gallery.2' },
-            { image: '/images/portfolio/vectorlearn/operacoes.webp', title: 'portfolio.projects.2.gallery.3' }
+            { image: '/images/portfolio/churchcora/Landing Page.webp', title: 'portfolio.projects.8.gallery.0' },
+            { image: '/images/portfolio/churchcora/Central de Comando.webp', title: 'portfolio.projects.8.gallery.1' },
+            { image: '/images/portfolio/churchcora/Escalas Inteligentes.webp', title: 'portfolio.projects.8.gallery.2' },
+            { image: '/images/portfolio/churchcora/Tesouraria.webp', title: 'portfolio.projects.8.gallery.3' }
         ],
-        name: 'portfolio.projects.2.name',
-        client: 'portfolio.projects.2.client',
-        description: 'portfolio.projects.2.description',
-        github_url: 'https://github.com/Carlos2505dev/Vector-Learn',
+        name: 'portfolio.projects.8.name',
+        client: 'portfolio.projects.8.client',
+        result: 'portfolio.projects.8.result',
+        description: 'portfolio.projects.8.description',
         stacks: [
             { logo: 'devicon:html5', name: 'HTML' },
             { logo: 'devicon:css3', name: 'CSS' },
-            { logo: 'devicon:javascript', name: 'JavaScript' },
-            { logo: 'devicon:react', name: 'React.js' },
+            { logo: 'devicon:react', name: 'React' },
+            { logo: 'devicon:typescript', name: 'TypeScript' },
             { logo: 'carlos-icon:vitejs', name: 'Vite' },
             { logo: 'devicon:tailwindcss', name: 'Tailwind CSS' },
-            { logo: 'simple-icons:vercel', name: 'Vercel' }
+            { logo: 'logos:supabase-icon', name: 'Supabase' },
+            { logo: 'carlos-icon:postgresql', name: 'PostgreSQL' },
+            { logo: 'carlos-icon:vitest', name: 'Vitest' }
         ],
         tags: [
+            'portfolio.tags.web_platform',
+            'portfolio.tags.church_management',
+            'portfolio.tags.saas',
             'portfolio.tags.ux_ui',
-            'portfolio.tags.educational_platform',
-            'portfolio.tags.e_learning',
-            'portfolio.tags.web_application'
+            'portfolio.tags.automation'
         ],
-        live_url: 'https://vectorslearn.vercel.app/'
+        live_url: 'https://churchcora.com.br'
+    },
+    {
+        id: 9,
+        slug: 'urna-eletronica',
+        image: '/images/portfolio/urna_cover.webp',
+        gallery: [
+            { image: '/images/portfolio/urna/urna_vereador.webp', title: 'portfolio.projects.9.gallery.0' },
+            { image: '/images/portfolio/urna/urna_prefeito.webp', title: 'portfolio.projects.9.gallery.1' },
+            { image: '/images/portfolio/urna/urna_apuracao.webp', title: 'portfolio.projects.9.gallery.2' }
+        ],
+        name: 'portfolio.projects.9.name',
+        client: 'portfolio.projects.9.client',
+        result: 'portfolio.projects.9.result',
+        description: 'portfolio.projects.9.description',
+        github_url: 'https://github.com/Carlos2505dev/urna-simplificada',
+        stacks: [
+            { logo: 'carlos-icon:java', name: 'Java' },
+            { logo: 'carlos-icon:desktop', name: 'Java Swing' },
+            { logo: 'carlos-icon:firebase', name: 'Firebase (NoSQL)' },
+            { logo: 'devicon:git', name: 'Git' },
+            { logo: 'simple-icons:github', name: 'GitHub' }
+        ],
+        tags: [
+            'portfolio.tags.desktop_application',
+            'portfolio.tags.java_swing',
+            'portfolio.tags.mvc_architecture',
+            'portfolio.tags.firebase_firestore',
+            'portfolio.tags.academic_project'
+        ]
     },
     {
         id: 3,
@@ -73,13 +106,14 @@ const portfolio = [
         ],
         name: 'portfolio.projects.3.name',
         client: 'portfolio.projects.3.client',
+        result: 'portfolio.projects.3.result',
         description: 'portfolio.projects.3.description',
         stacks: [
             { logo: 'devicon:react', name: 'React.js / React Native' },
             { logo: 'simple-icons:expo', name: 'Expo' },
             { logo: 'logos:supabase-icon', name: 'Supabase' },
             { logo: 'carlos-icon:postgresql', name: 'PostgreSQL' },
-            { logo: 'carlos-icon:app-store-white', name: 'Apple Store' },
+            { logo: 'carlos-icon:app-store-mono', name: 'Apple Store' },
             { logo: 'carlos-icon:google-play', name: 'Play Store' },
             { logo: 'carlos-icon:revenuecat', name: 'RevenueCat' }
         ],
@@ -93,6 +127,38 @@ const portfolio = [
         play_store_url: 'https://play.google.com/store/apps/details?id=com.inovetechh.enjoybrasil&hl=pt_BR'
     },
     {
+        id: 2,
+        slug: 'vector-learn',
+        image: '/images/portfolio/vectorlearn_cover.webp',
+        gallery: [
+            { image: '/images/portfolio/vectorlearn/principal.webp', title: 'portfolio.projects.2.gallery.0' },
+            { image: '/images/portfolio/vectorlearn/simulador.webp', title: 'portfolio.projects.2.gallery.1' },
+            { image: '/images/portfolio/vectorlearn/aplicacoes.webp', title: 'portfolio.projects.2.gallery.2' },
+            { image: '/images/portfolio/vectorlearn/operacoes.webp', title: 'portfolio.projects.2.gallery.3' }
+        ],
+        name: 'portfolio.projects.2.name',
+        client: 'portfolio.projects.2.client',
+        result: 'portfolio.projects.2.result',
+        description: 'portfolio.projects.2.description',
+        github_url: 'https://github.com/Carlos2505dev/Vector-Learn',
+        stacks: [
+            { logo: 'devicon:html5', name: 'HTML' },
+            { logo: 'devicon:css3', name: 'CSS' },
+            { logo: 'devicon:javascript', name: 'JavaScript' },
+            { logo: 'devicon:react', name: 'React.js' },
+            { logo: 'carlos-icon:vitejs', name: 'Vite' },
+            { logo: 'devicon:tailwindcss', name: 'Tailwind CSS' },
+            { logo: 'carlos-icon:vitest', name: 'Vitest' }
+        ],
+        tags: [
+            'portfolio.tags.ux_ui',
+            'portfolio.tags.educational_platform',
+            'portfolio.tags.e_learning',
+            'portfolio.tags.web_application'
+        ],
+        live_url: 'https://vectorslearn.vercel.app/'
+    },
+    {
         id: 4,
         slug: 'inovetech',
         image: '/images/portfolio/inovetech_lp_cover.webp',
@@ -102,6 +168,7 @@ const portfolio = [
         ],
         name: 'portfolio.projects.4.name',
         client: 'portfolio.projects.4.client',
+        result: 'portfolio.projects.4.result',
         description: 'portfolio.projects.4.description',
         stacks: [
             { logo: 'devicon:html5', name: 'HTML' },
@@ -110,7 +177,7 @@ const portfolio = [
             { logo: 'devicon:react', name: 'React.js' },
             { logo: 'carlos-icon:vitejs', name: 'Vite' },
             { logo: 'devicon:tailwindcss', name: 'Tailwind CSS' },
-            { logo: 'carlos-icon:antigravity', name: 'Antigravity' }
+            { logo: 'carlos-icon:playwright', name: 'Playwright' }
         ],
         tags: [
             'portfolio.tags.institutional_website',
@@ -133,6 +200,7 @@ const portfolio = [
         ],
         name: 'portfolio.projects.5.name',
         client: 'portfolio.projects.5.client',
+        result: 'portfolio.projects.5.result',
         description: 'portfolio.projects.5.description',
         stacks: [
             { logo: 'devicon:canva', name: 'Canva' },
@@ -161,6 +229,7 @@ const portfolio = [
         ],
         name: 'portfolio.projects.6.name',
         client: 'portfolio.projects.6.client',
+        result: 'portfolio.projects.6.result',
         description: 'portfolio.projects.6.description',
         stacks: [
             { logo: 'devicon:html5', name: 'HTML' },
@@ -169,7 +238,7 @@ const portfolio = [
             { logo: 'devicon:react', name: 'React.js' },
             { logo: 'carlos-icon:vitejs', name: 'Vite' },
             { logo: 'devicon:tailwindcss', name: 'Tailwind CSS' },
-            { logo: 'carlos-icon:lovable', name: 'Lovable' }
+            { logo: 'carlos-icon:jest', name: 'Jest' }
         ],
         tags: [
             'portfolio.tags.ux_ui',
@@ -191,6 +260,7 @@ const portfolio = [
         ],
         name: 'portfolio.projects.7.name',
         client: 'portfolio.projects.7.client',
+        result: 'portfolio.projects.7.result',
         description: 'portfolio.projects.7.description',
         github_url: '',
         multi_github: [
@@ -208,7 +278,7 @@ const portfolio = [
             { logo: 'devicon:react', name: 'React.js' },
             { logo: 'carlos-icon:vitejs', name: 'Vite' },
             { logo: 'devicon:tailwindcss', name: 'Tailwind CSS' },
-            { logo: 'simple-icons:vercel', name: 'Vercel' }
+            { logo: 'carlos-icon:vitest', name: 'Vitest' }
         ],
         tags: [
             'portfolio.tags.landing_page',
